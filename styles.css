@@ -701,3 +701,7 @@ html.lb-open{overflow:hidden}
 /* tighter join between the work grid and services */
 .work{padding-bottom:clamp(28px,3vw,44px)}
 .services{padding-top:clamp(48px,5vw,72px)}
+/* one rhythm for every section after the hero: about 116px between sections on desktop */
+.sec:not(.hero){padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(28px,3vw,44px)}
+.contact.sec{padding-bottom:clamp(48px,5vw,72px)}
+.work.sec{padding-top:clamp(32px,4vw,48px)}

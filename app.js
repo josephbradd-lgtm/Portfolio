@@ -7,17 +7,18 @@
   const CATS = { drama: 'AI drama', anim: 'AI animation', ugc: 'UGC', vsl: 'VSL' };
   const v = (name, len) => ({ src: `media/${name}.mp4`, poster: `media/${name}.jpg`, len });
   const ADS = [
+    /* featured first: these play first and lead the grid */
     { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Skincare', line: 'A wife in an old stone cottage finds the jar her husband hides.', ...v('drama-second-spring', '1:43') },
-    { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A firefighter recruit, told as a song.', ...v('anim-gorilla-mode', '2:01') },
     { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
-    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A renter, a cream velvet sofa and a long-haired black cat.', ...v('vsl-lintlark', '1:28') },
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: "A farmer's wife catches him in the barn at five in the morning.", ...v('drama-ironhorse', '1:30') },
-    { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: "A grandmother who can't sleep, told at night.", ...v('anim-everly', '1:09') },
-    { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'A lifter in Manila talks from his car.', ...v('ugc-car-yapper', '0:37') },
-    { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Story ad', line: 'An old man with wings walks a young woman through a city street.', ...v('vsl-sparewing', '1:00') },
-    { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: 'Two flatmates fight over one tube of face cream after a shave.', ...v('drama-skincare', '1:27') },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'A Highland games strongman, sung over a folk tune.', ...v('anim-glenmora', '1:26') },
+    { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A firefighter recruit, told as a song.', ...v('anim-gorilla-mode', '2:01') },
+    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A renter, a cream velvet sofa and a long-haired black cat.', ...v('vsl-lintlark', '1:28') },
+    { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'A lifter in Manila talks from his car.', ...v('ugc-car-yapper', '0:37') },
+    { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: 'Two flatmates fight over one tube of face cream after a shave.', ...v('drama-skincare', '1:27') },
+    { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: "A grandmother who can't sleep, told at night.", ...v('anim-everly', '1:09') },
+    { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Story ad', line: 'An old man with wings walks a young woman through a city street.', ...v('vsl-sparewing', '1:00') },
     { id: 'recrown', cat: 'anim', title: 'Recrown', product: 'Hair drops', line: "A grandmother's hair grows back, week by week.", ...v('anim-recrown', '1:34') },
   ];
 

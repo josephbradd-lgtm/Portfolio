@@ -2,3 +2,5 @@
 shots/
 *.tmp
 .claude/
+media/thumbs/originals/
+media/thumbs/REPORT.md

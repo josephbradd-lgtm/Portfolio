@@ -110,19 +110,22 @@
 
     <div class="room" data-room>
       <div class="device">
-        <div class="device__top" aria-hidden="true"><i class="led" data-led></i><span class="device__ch" data-ch>CH 01 / 11</span><i class="cam"></i></div>
-        <div class="screen" data-screen>
-          <video data-video playsinline preload="metadata"></video>
-          <div class="screen__lines" aria-hidden="true"></div>
-          <div class="screen__static" aria-hidden="true" data-static></div>
-          <button type="button" class="screen__play" data-bigplay aria-label="Play the ad">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.8l10-6.5c.6-.4.6-1.2 0-1.6l-10-6.5C8.9 4.2 8 4.7 8 5.5Z"/></svg>
-          </button>
-          <div class="screen__bar" data-bar><i data-progress></i></div>
-          <span class="hud hud--tl" aria-hidden="true"></span><span class="hud hud--tr" aria-hidden="true"></span>
-          <span class="hud hud--bl" aria-hidden="true"></span><span class="hud hud--br" aria-hidden="true"></span>
+        <div class="stage" data-stage data-scene="desk">
+          <div class="stage__art">
+            <div class="screen" data-screen>
+              <video data-video playsinline preload="metadata"></video>
+              <div class="screen__lines" aria-hidden="true"></div>
+              <div class="screen__static" aria-hidden="true" data-static></div>
+              <button type="button" class="screen__play" data-bigplay aria-label="Play the ad">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.8l10-6.5c.6-.4.6-1.2 0-1.6l-10-6.5C8.9 4.2 8 4.7 8 5.5Z"/></svg>
+              </button>
+              <div class="screen__bar" data-bar><i data-progress></i></div>
+            </div>
+            <img class="stage__img" data-stage-img src="media/scene-desk.webp" alt="" width="1800" height="1352" decoding="async">
+          </div>
         </div>
         <div class="device__chin">
+          <span class="chin__ch" aria-hidden="true"><i class="led" data-led></i><span data-ch>CH 01 / 11</span></span>
           <button type="button" class="ctl" data-prev aria-label="Previous ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M4 4h2v12H4zM16 4.8v10.4c0 .6-.7 1-1.2.6L8 10.6a.8.8 0 0 1 0-1.2l6.8-5.2c.5-.4 1.2 0 1.2.6Z"/></svg></button>
           <button type="button" class="ctl ctl--main" data-play aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-play"><path d="M6 3.8v12.4c0 .7.8 1.1 1.4.7l9.4-6.2c.5-.3.5-1.1 0-1.4L7.4 3.1C6.8 2.7 6 3.1 6 3.8Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-pause"><path d="M5.5 3.5h3v13h-3zM11.5 3.5h3v13h-3z"/></svg></button>
           <button type="button" class="ctl" data-next aria-label="Next ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M14 4h2v12h-2zM4 4.8v10.4c0 .6.7 1 1.2.6l6.8-5.2a.8.8 0 0 0 0-1.2L5.2 4.2C4.7 3.8 4 4.2 4 4.8Z"/></svg></button>

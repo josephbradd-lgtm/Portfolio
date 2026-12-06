@@ -57,7 +57,7 @@
   const ch = $('[data-ch]'), time = $('[data-time]'), prog = $('[data-progress]');
   const stat = $('[data-static]'), live = $('[data-live]'), hooksBox = $('[data-hooks]'), hookWrap = $('[data-hookwrap]');
   const info = $('[data-info]');
-  let filter = 'all', list = ADS, idx = 0, hook = 0;
+  let filter = 'all', list = ADS, idx = 0, hook = 0, shown = ADS;
   const PER_CAT = 8, ALL_TILES = 16;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -68,7 +68,8 @@
 
   /* real ads first, then locked tiles (client ads under NDA) up to 8 per format, 16 in All */
   function renderGrid() {
-    const real = list.map((ad, i) => {
+    shown = filter === 'all' ? ADS : ADS.filter(a => a.cat === filter);
+    const real = shown.map(ad => { const i = ADS.indexOf(ad);
       const m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
       const thumb = `media/thumbs/${ad.thumb || ad.id}.jpg`;
@@ -147,13 +148,15 @@
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   $$('[data-lb-close]', lb).forEach(b => b.addEventListener('click', closeLb));
-  $('[data-lb-prev]').addEventListener('click', () => load(idx - 1, { play: true }));
-  $('[data-lb-next]').addEventListener('click', () => load(idx + 1, { play: true }));
+  const lbStep = d => { const k = shown.indexOf(cur()); const n = shown[(Math.max(k, 0) + d + shown.length) % shown.length]; load(ADS.indexOf(n), { play: true }); };
+  $('[data-lb-prev]').addEventListener('click', () => lbStep(-1));
+  $('[data-lb-next]').addEventListener('click', () => lbStep(1));
   document.addEventListener('keydown', e => {
     if (!lbOpen) return;
+    if (e.target === bar && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;
     if (e.key === 'Escape') closeLb();
-    else if (e.key === 'ArrowRight') load(idx + 1, { play: true });
-    else if (e.key === 'ArrowLeft') load(idx - 1, { play: true });
+    else if (e.key === 'ArrowRight') lbStep(1);
+    else if (e.key === 'ArrowLeft') lbStep(-1);
     else if (e.key === 'Tab') {
       const f = $$('button:not([hidden])', lb).filter(b => b.offsetParent !== null);
       const a = f[0], z = f[f.length - 1];
@@ -180,13 +183,13 @@
     if (play) video.play().catch(() => {});
   }
 
-  function setFilter(f, { play = false } = {}) {
+  function setFilter(f) {
     filter = f;
-    list = f === 'all' ? ADS : ADS.filter(a => a.cat === f);
     $$('.chip').forEach(c => { const on = c.dataset.filter === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
     renderGrid();
-    load(0, { play });
+    markGrid();
   }
+
 
   const toggle = () => video.paused ? video.play().catch(() => {}) : video.pause();
   playBtn.addEventListener('click', toggle);
@@ -202,10 +205,26 @@
   $('[data-full]').addEventListener('click', () => {
     if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
   });
-  $('[data-bar]').addEventListener('click', e => {
+  const bar = $('[data-bar]');
+  bar.setAttribute('role', 'slider'); bar.setAttribute('tabindex', '0');
+  bar.setAttribute('aria-label', 'Seek'); bar.setAttribute('aria-valuemin', '0');
+  const seekTo = x => {
     if (!video.duration) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    video.currentTime = ((e.clientX - r.left) / r.width) * video.duration;
+    const r = bar.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    video.currentTime = f * video.duration;
+    prog.style.width = (f * 100) + '%';
+  };
+  let dragging = false;
+  bar.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); dragging = true; bar.classList.add('is-drag'); bar.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  bar.addEventListener('pointermove', e => { if (dragging) seekTo(e.clientX); });
+  const stopDrag = () => { dragging = false; bar.classList.remove('is-drag'); };
+  bar.addEventListener('pointerup', stopDrag); bar.addEventListener('pointercancel', stopDrag);
+  bar.addEventListener('click', e => e.stopPropagation());
+  bar.addEventListener('keydown', e => {
+    if (!video.duration) return;
+    if (e.key === 'ArrowRight') { video.currentTime = Math.min(video.duration, video.currentTime + 5); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { video.currentTime = Math.max(0, video.currentTime - 5); e.preventDefault(); }
   });
 
   const sync = () => {
@@ -217,9 +236,10 @@
   video.addEventListener('play', sync); video.addEventListener('pause', sync);
   video.addEventListener('timeupdate', () => {
     time.textContent = fmt(video.currentTime);
-    if (video.duration) prog.style.width = (video.currentTime / video.duration * 100) + '%';
+    if (video.duration && !dragging) prog.style.width = (video.currentTime / video.duration * 100) + '%';
+    if (video.duration) { bar.setAttribute('aria-valuemax', Math.round(video.duration)); bar.setAttribute('aria-valuenow', Math.round(video.currentTime)); bar.setAttribute('aria-valuetext', `${fmt(video.currentTime)} of ${fmt(video.duration)}`); }
   });
-  video.addEventListener('ended', () => load(idx + 1, { play: true }));
+  video.addEventListener('ended', () => lbOpen ? lbStep(1) : load(idx + 1, { play: true }));
 
   /* a card in the grid plays in the phone */
   grid.addEventListener('click', e => {
@@ -233,7 +253,7 @@
   /* service cards jump to the player with that format */
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => {
     setFilter(b.dataset.goto);
-    document.getElementById('work').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector('.lib').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
 
   /* pause when the player scrolls out of view */

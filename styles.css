@@ -661,3 +661,23 @@ html.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){ .lb,.lb__body{transition:none} }
 @media (max-width:600px){ .seg{gap:2px;padding:4px} .seg .chip{min-height:36px;padding:0 11px;font-size:13px} .lib__head{gap:12px} }
 @media (min-width:901px) and (max-width:1320px){ .room{--ph:clamp(360px,calc(100vh - 262px),760px)} }
+
+/* ---------- v5: seek bar, roomier dock, bigger up next ---------- */
+.stage .screen__bar{height:30px;bottom:2%;align-items:center;touch-action:none}
+.screen__bar::before{top:50%;bottom:auto;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.25);transition:height .15s,margin .15s}
+.screen__bar i{height:4px;border-radius:4px;transition:height .15s}
+.screen__bar i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(226,56,42,.45),0 2px 8px rgba(0,0,0,.5);transform:scale(0);transition:transform .15s}
+.screen__bar:hover::before,.screen__bar.is-drag::before,.screen__bar:focus-visible::before{height:7px;margin-top:-3.5px}
+.screen__bar:hover i,.screen__bar.is-drag i,.screen__bar:focus-visible i{height:7px}
+.screen__bar:hover i::after,.screen__bar.is-drag i::after,.screen__bar:focus-visible i::after{transform:scale(1)}
+.screen__bar:focus-visible{outline:2px solid var(--teal-300);outline-offset:2px;border-radius:6px}
+.info{max-width:372px}
+.info .dock{gap:10px}
+.info .dock .ctl{flex:none}
+.info .dock .ctrls__time{flex:1 1 auto;min-width:44px;text-align:center;margin:0}
+.queue{max-width:340px;padding:24px 20px 18px}
+.queue__list{gap:8px;margin-top:14px}
+.q{gap:16px;padding:10px}
+.q__img{width:64px;border-radius:8px}
+.q__txt b{font-size:18px}
+.q__txt span{margin-top:6px;font-size:13px}

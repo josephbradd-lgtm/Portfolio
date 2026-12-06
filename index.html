@@ -48,17 +48,18 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="home" aria-labelledby="hero-name">
   <div class="hero__bg" aria-hidden="true">
-    <!-- Bard's portrait: see prompts/hero-portrait.md. Until the files exist, the teal and red haze shows. -->
+    <!-- Bard's portrait (prompts/hero-portrait*.md). The tall one fades into the hero haze at its top. -->
     <picture class="hero__photo">
-      <source media="(max-width: 700px)" srcset="media/hero-portrait-tall.jpg">
+      <source media="(max-width: 700px)" srcset="media/hero-portrait-tall.webp" type="image/webp">
       <img src="media/hero-portrait-wide.jpg" alt="" onerror="this.parentNode.remove()">
     </picture>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
+  <!-- the cut-out sits over the name, so the hood overlaps the letters -->
+  <img class="hero__cut" src="media/hero-cutout.webp" alt="" aria-hidden="true" onerror="this.remove()">
 
   <div class="hero__in">
     <h1 class="hero__name" id="hero-name"><span class="hero__first">Joseph</span> <span class="hero__last">Bradd</span><span class="sr">, AI video specialist</span></h1>
-    <img class="hero__cut" src="media/hero-cutout.png" alt="" aria-hidden="true" onerror="this.remove()">
 
     <ul class="hero__tags" aria-label="Formats">
       <li>AI drama</li><li>AI animation</li><li>UGC</li><li>VSL</li>

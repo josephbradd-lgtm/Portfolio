@@ -334,6 +334,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .contact__grid{grid-template-columns:1fr}
 }
 @media (max-width:700px){
+  .hero__shade{background:linear-gradient(180deg,rgba(5,11,20,.6) 0%,rgba(5,11,20,.15) 32%,transparent 42%),linear-gradient(180deg,transparent 48%,rgba(5,11,20,.78) 72%,var(--navy-950) 100%)}
   body{font-size:16px}
   .hero__in{grid-template-columns:1fr;padding-top:92px;padding-bottom:40px}
   .hero__name{white-space:normal;text-align:left;font-size:clamp(84px,29vw,160px);line-height:.86;margin:0}
@@ -359,4 +360,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
+}
+
+/* desktop: the portrait sits lower so the hood only overlaps the bottom of the name */
+@media (min-width:701px){
+  .hero__photo,.hero__photo img,.hero__cut{inset:auto 0 0 auto;top:auto;left:auto;width:auto;height:74%;max-width:none;aspect-ratio:2000/1120;object-fit:cover;object-position:50% 50%}
+  .hero__photo{position:absolute;right:0;bottom:0}
+  .hero__photo img{position:static;display:block;height:100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(180deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(180deg,transparent 0%,#000 14%);mask-composite:intersect}
+  .hero__cut{position:absolute;right:0;bottom:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 12%);mask-image:linear-gradient(180deg,transparent 0%,#000 12%)}
 }

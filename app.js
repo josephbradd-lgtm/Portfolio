@@ -33,11 +33,12 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
   const navLinks = $$('.nav a');
+  /* the section crossing the middle of the screen lights its link (FAQ and Contact light none) */
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id ? 'true' : 'false'));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'services', 'process', 'faq', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+  ['home', 'work', 'services', 'process', 'mcp', 'faq', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
   /* back-to-top lights up at the bottom of the page */
   const totop = $('[data-totop]');

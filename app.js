@@ -60,11 +60,6 @@
   $$('[data-reveal]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; rev.observe(el); });
 
   /* ---------- the screening room ---------- */
-  /* scene choice: ?scene=toy shows the 3D collectible scene (for comparing; the desk is the default) */
-  const stage = $('[data-stage]');
-  if (stage && new URLSearchParams(location.search).get('scene') === 'toy') {
-    stage.dataset.scene = 'toy'; $('[data-stage-img]').src = 'media/scene-toy.webp';
-  }
   const video = $('[data-video]'), screen = $('[data-screen]'), rail = $('[data-rail]');
   const playBtn = $('[data-play]'), bigPlay = $('[data-bigplay]'), muteBtn = $('[data-mute]');
   const led = $('[data-led]'), ch = $('[data-ch]'), time = $('[data-time]'), prog = $('[data-progress]');

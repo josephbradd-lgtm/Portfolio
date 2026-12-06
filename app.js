@@ -263,10 +263,11 @@
   hooksBox.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) load(idx, { play: true, h: +b.dataset.hook }); });
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.filter)));
 
-  /* service cards jump to the player with that format */
+  /* service cards: filter the grid to that format and play its first (featured) ad in the lightbox */
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => {
     setFilter(b.dataset.goto);
-    document.querySelector('.lib').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    tabCat = b.dataset.goto;
+    openLb(ADS.indexOf(shown[0]));
   }));
 
   /* pause when the player scrolls out of view */

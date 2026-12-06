@@ -51,62 +51,59 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; rev.observe(el); });
 
-  /* ---------- the screening room ---------- */
-  const video = $('[data-video]'), screen = $('[data-screen]'), rail = $('[data-rail]');
+  /* ---------- the player and the work grid ---------- */
+  const video = $('[data-video]'), screen = $('[data-screen]'), grid = $('[data-grid]');
   const playBtn = $('[data-play]'), bigPlay = $('[data-bigplay]'), muteBtn = $('[data-mute]');
-  const led = $('[data-led]'), ch = $('[data-ch]'), time = $('[data-time]'), prog = $('[data-progress]');
-  const stat = $('[data-static]'), live = $('[data-live]'), hooksBox = $('[data-hooks]');
-  const notes = $$('[data-note]');
+  const ch = $('[data-ch]'), time = $('[data-time]'), prog = $('[data-progress]');
+  const stat = $('[data-static]'), live = $('[data-live]'), hooksBox = $('[data-hooks]'), hookWrap = $('[data-hookwrap]');
+  const info = $('[data-info]');
   let filter = 'all', list = ADS, idx = 0, hook = 0;
+  const PER_CAT = 8, ALL_TILES = 16;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const cur = () => list[idx];
   const media = ad => ad.hooks ? ad.hooks[hook] : ad;
+  const lock = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
 
-  function renderRail() {
-    rail.innerHTML = list.map((ad, i) => {
+  /* real ads first, then locked tiles (client ads under NDA) up to 8 per format, 16 in All */
+  function renderGrid() {
+    const real = list.map((ad, i) => {
       const m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
       const thumb = `media/thumbs/${ad.thumb || ad.id}.jpg`;
-      return `<button type="button" class="tile" data-i="${i}" aria-label="Play ${ad.title}, ${CATS[ad.cat]}, ${len}">
-        <img src="${thumb}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'">
-        <span class="tile__now">Now playing</span><span class="tile__len">${len}</span>
-        <span class="tile__txt"><span class="tile__cat">${CATS[ad.cat]}</span><span class="tile__name">${ad.title}</span></span></button>`;
-    }).join('');
+      return `<button type="button" class="card" data-i="${i}" aria-label="Play ${ad.title}, ${CATS[ad.cat]}, ${len}">
+        <span class="card__img"><img src="${thumb}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'">
+        <span class="card__len">${len}</span><span class="card__now">Now playing</span></span>
+        <span class="card__t">${ad.title}</span><span class="card__s">${CATS[ad.cat]} · ${ad.product}</span></button>`;
+    });
+    const want = filter === 'all' ? ALL_TILES : PER_CAT;
+    const pool = filter === 'all' ? ADS : ADS.filter(a => a.cat === filter);
+    const locked = [];
+    for (let k = 0; real.length + locked.length < want; k++) {
+      const src = pool[(k + 1) % pool.length], m = src.hooks ? src.hooks[0] : src;
+      const cat = CATS[src.cat];
+      locked.push(`<div class="card is-locked" role="img" aria-label="Client ad under NDA">
+        <span class="card__img"><img src="${m.poster}" alt="" loading="lazy"><span class="card__lock">${lock}<b>Under NDA</b></span></span>
+        <span class="card__t">Client ad</span><span class="card__s">${cat} · private</span></div>`);
+    }
+    grid.innerHTML = real.join('') + locked.join('');
+    $('[data-lib-title]').textContent = filter === 'all' ? 'All work' : CATS[filter];
   }
 
-  const railBar = $('[data-rail-bar]'), railPrev = $('[data-rail-prev]'), railNext = $('[data-rail-next]');
-  function railState() {
-    const max = rail.scrollWidth - rail.clientWidth;
-    const p = max > 0 ? rail.scrollLeft / max : 1;
-    const w = Math.min(1, rail.clientWidth / rail.scrollWidth);
-    railBar.style.width = (w * 100) + '%';
-    railBar.style.transform = `translateX(${p * (1 - w) / w * 100}%)`;
-    railPrev.disabled = rail.scrollLeft < 4; railNext.disabled = rail.scrollLeft > max - 4;
-    rail.classList.toggle('at-end', rail.scrollLeft > max - 4);
-  }
-  rail.addEventListener('scroll', railState, { passive: true });
-  addEventListener('resize', railState);
+  function markGrid() { $$('.card[data-i]', grid).forEach(t => t.setAttribute('aria-current', +t.dataset.i === idx ? 'true' : 'false')); }
 
-  function markRail() {
-    $$('.tile', rail).forEach((t, i) => t.setAttribute('aria-current', i === idx ? 'true' : 'false'));
-    const t = $$('.tile', rail)[idx];
-    if (t) { const r = rail.getBoundingClientRect(), b = t.getBoundingClientRect();
-      if (b.left < r.left || b.right > r.right) rail.scrollBy({ left: b.left - r.left - 8, behavior: 'smooth' }); }
-  }
-
-  function fillNotes(ad) {
+  function fillInfo(ad) {
     const m = media(ad);
     $('[data-n-title]').textContent = ad.title;
     $('[data-n-product]').textContent = ad.product;
     $('[data-n-len]').textContent = m.len;
     $('[data-n-line]').textContent = ad.line;
     $('[data-n-cat]').textContent = CATS[ad.cat];
-    $('[data-n-dk]').textContent = ad.hooks ? 'Format · pick a hook' : 'Format';
     if (ad.hooks) {
-      hooksBox.hidden = false;
-      hooksBox.innerHTML = ad.hooks.map((h, i) => `<button type="button" data-hook="${i}" aria-pressed="${i === hook}" aria-label="Play hook ${h.label}">${h.label}</button>`).join('');
-    } else { hooksBox.hidden = true; hooksBox.innerHTML = ''; }
+      hookWrap.hidden = false;
+      hooksBox.innerHTML = ad.hooks.map((h, i) => `<button type="button" data-hook="${i}" aria-pressed="${i === hook}" aria-label="Play hook ${h.label}">Hook ${h.label}</button>`).join('');
+    } else { hookWrap.hidden = true; hooksBox.innerHTML = ''; }
   }
 
   function load(i, { play = false, h = 0, flash = true } = {}) {
@@ -114,12 +111,12 @@
     const ad = cur(), m = media(ad);
     video.src = m.src; video.poster = m.poster;
     prog.style.width = '0'; time.textContent = '0:00';
-    ch.textContent = `CH ${String(ADS.indexOf(ad) + 1).padStart(2, '0')} / ${ADS.length}`;
-    fillNotes(ad);
-    markRail();
+    ch.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+    fillInfo(ad);
+    markGrid();
     if (flash) {
       stat.classList.remove('go'); void stat.offsetWidth; stat.classList.add('go');
-      notes.forEach(n => { n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); });
+      info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
     }
     live.textContent = `Loaded ${ad.title}, ${CATS[ad.cat]}, ${m.len}.`;
     if (play) video.play().catch(() => {});
@@ -129,7 +126,7 @@
     filter = f;
     list = f === 'all' ? ADS : ADS.filter(a => a.cat === f);
     $$('.chip').forEach(c => { const on = c.dataset.filter === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
-    renderRail(); rail.scrollLeft = 0; $('[data-rail-count]').textContent = list.length; railState();
+    renderGrid();
     load(0, { play });
   }
 
@@ -158,7 +155,6 @@
     screen.classList.toggle('is-playing', on);
     playBtn.classList.toggle('is-on', on);
     playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play');
-    led.classList.toggle('on', on);
   };
   video.addEventListener('play', sync); video.addEventListener('pause', sync);
   video.addEventListener('timeupdate', () => {
@@ -167,11 +163,14 @@
   });
   video.addEventListener('ended', () => load(idx + 1, { play: true }));
 
-  rail.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) load(+t.dataset.i, { play: true }); });
+  /* a card in the grid plays in the phone */
+  grid.addEventListener('click', e => {
+    const t = e.target.closest('.card[data-i]'); if (!t) return;
+    load(+t.dataset.i, { play: true });
+    document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
   hooksBox.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) load(idx, { play: true, h: +b.dataset.hook }); });
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.filter)));
-  $('[data-rail-prev]').addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * .8, behavior: 'smooth' }));
-  $('[data-rail-next]').addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * .8, behavior: 'smooth' }));
 
   /* service cards jump to the player with that format */
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => {
@@ -182,7 +181,6 @@
   /* pause when the player scrolls out of view */
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !video.paused) video.pause(); }), { threshold: .15 }).observe(screen);
 
-  renderRail();
+  renderGrid();
   load(0, { flash: false });
-  railState();
 })();

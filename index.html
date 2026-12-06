@@ -91,21 +91,36 @@
 <section class="sec work" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="work__top">
-    <div class="sec__head" data-reveal>
-      <p class="eyebrow">01 / Work</p>
-      <h2 id="work-h">Eleven ads. <span class="outline">Press play.</span></h2>
-    </div>
-
-    <div class="chips" role="group" aria-label="Filter the ads" data-chips>
-      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <span>11</span></button>
-      <button type="button" class="chip" data-filter="drama" aria-pressed="false">AI drama <span>3</span></button>
-      <button type="button" class="chip" data-filter="anim" aria-pressed="false">AI animation <span>4</span></button>
-      <button type="button" class="chip" data-filter="ugc" aria-pressed="false">UGC <span>2</span></button>
-      <button type="button" class="chip" data-filter="vsl" aria-pressed="false">VSL <span>2</span></button>
-    </div>
+      <div class="sec__head" data-reveal>
+        <p class="eyebrow">01 / Selected work</p>
+        <h2 id="work-h">Sample ads. <span class="outline">Every format.</span></h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filter the ads" data-chips>
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="drama" aria-pressed="false">AI drama</button>
+        <button type="button" class="chip" data-filter="anim" aria-pressed="false">AI animation</button>
+        <button type="button" class="chip" data-filter="ugc" aria-pressed="false">UGC</button>
+        <button type="button" class="chip" data-filter="vsl" aria-pressed="false">VSL</button>
+      </div>
     </div>
 
     <div class="room" data-room>
+      <aside class="info" data-info aria-label="About this ad">
+        <p class="info__k"><span>Now playing</span><span data-ch>01 / 11</span></p>
+        <h3 class="info__title" data-n-title>Second Spring</h3>
+        <p class="info__product" data-n-product>Skincare</p>
+        <p class="info__line" data-n-line>A wife in an old stone cottage finds the jar her husband hides.</p>
+        <dl class="info__meta">
+          <div><dt>Format</dt><dd data-n-cat>AI drama</dd></div>
+          <div><dt>Length</dt><dd data-n-len>1:43</dd></div>
+          <div><dt>Ratio</dt><dd>9:16</dd></div>
+        </dl>
+        <div class="info__hooks" data-hookwrap hidden>
+          <p class="info__k"><span>Pick a hook</span></p>
+          <div class="hooks" data-hooks></div>
+        </div>
+      </aside>
+
       <div class="device">
         <div class="stage" data-stage data-scene="phone">
           <div class="stage__art">
@@ -121,34 +136,25 @@
             <img class="stage__img" data-stage-img src="media/player-phone.webp" alt="" width="1200" height="1600" decoding="async">
           </div>
         </div>
-        <div class="device__chin">
-          <span class="chin__ch" aria-hidden="true"><i class="led" data-led></i><span data-ch>CH 01 / 11</span></span>
-          <button type="button" class="ctl" data-prev aria-label="Previous ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M4 4h2v12H4zM16 4.8v10.4c0 .6-.7 1-1.2.6L8 10.6a.8.8 0 0 1 0-1.2l6.8-5.2c.5-.4 1.2 0 1.2.6Z"/></svg></button>
-          <button type="button" class="ctl ctl--main" data-play aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-play"><path d="M6 3.8v12.4c0 .7.8 1.1 1.4.7l9.4-6.2c.5-.3.5-1.1 0-1.4L7.4 3.1C6.8 2.7 6 3.1 6 3.8Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-pause"><path d="M5.5 3.5h3v13h-3zM11.5 3.5h3v13h-3z"/></svg></button>
-          <button type="button" class="ctl" data-next aria-label="Next ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M14 4h2v12h-2zM4 4.8v10.4c0 .6.7 1 1.2.6l6.8-5.2a.8.8 0 0 0 0-1.2L5.2 4.2C4.7 3.8 4 4.2 4 4.8Z"/></svg></button>
-          <span class="chin__time" data-time>0:00</span>
-          <button type="button" class="ctl" data-mute aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-vol"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3zM13 7a4 4 0 0 1 0 6M15.2 5a7 7 0 0 1 0 10"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-mute"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3zM13 8l4 4M17 8l-4 4"/></svg></button>
-          <button type="button" class="ctl" data-full aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
-        </div>
       </div>
 
-      <div class="note note--a" data-note><span class="note__k">The ad</span><strong data-n-title>Second Spring</strong><span data-n-product>Skincare</span></div>
-      <div class="note note--b" data-note><span class="note__k">Length</span><strong data-n-len>1:43</strong><span>9:16 vertical</span></div>
-      <div class="note note--c" data-note><span class="note__k">The story</span><span class="note__story" data-n-line>A wife in an old stone cottage finds the jar her husband hides.</span></div>
-      <div class="note note--d" data-note><span class="note__k" data-n-dk>Format</span><strong data-n-cat>AI drama</strong><div class="hooks" data-hooks hidden></div></div>
+      <div class="ctrls" aria-label="Player controls">
+        <button type="button" class="ctl" data-prev aria-label="Previous ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M4 4h2v12H4zM16 4.8v10.4c0 .6-.7 1-1.2.6L8 10.6a.8.8 0 0 1 0-1.2l6.8-5.2c.5-.4 1.2 0 1.2.6Z"/></svg></button>
+        <button type="button" class="ctl ctl--main" data-play aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-play"><path d="M6 3.8v12.4c0 .7.8 1.1 1.4.7l9.4-6.2c.5-.3.5-1.1 0-1.4L7.4 3.1C6.8 2.7 6 3.1 6 3.8Z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="fill i-pause"><path d="M5.5 3.5h3v13h-3zM11.5 3.5h3v13h-3z"/></svg></button>
+        <button type="button" class="ctl" data-next aria-label="Next ad"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M14 4h2v12h-2zM4 4.8v10.4c0 .6.7 1 1.2.6l6.8-5.2a.8.8 0 0 0 0-1.2L5.2 4.2C4.7 3.8 4 4.2 4 4.8Z"/></svg></button>
+        <span class="ctrls__time" data-time>0:00</span>
+        <button type="button" class="ctl ctl--sm" data-mute aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-vol"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3zM13 7a4 4 0 0 1 0 6M15.2 5a7 7 0 0 1 0 10"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-mute"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3zM13 8l4 4M17 8l-4 4"/></svg></button>
+        <button type="button" class="ctl ctl--sm" data-full aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+      </div>
       <p class="sr" aria-live="polite" data-live></p>
     </div>
 
-    <div class="rail-wrap">
-      <div class="rail-head">
-        <p><b data-rail-count>11</b> ads in this view</p>
-        <div class="rail-nav">
-          <button type="button" class="rail-arrow" data-rail-prev aria-label="Scroll the ads left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-          <button type="button" class="rail-arrow" data-rail-next aria-label="Scroll the ads right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-        </div>
+    <div class="lib">
+      <div class="lib__head">
+        <h3 data-lib-title>All work</h3>
+        <p><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Locked: client ads under NDA</p>
       </div>
-      <div class="rail" data-rail aria-label="Ads"></div>
-      <div class="rail-track" aria-hidden="true"><i data-rail-bar></i></div>
+      <div class="lib__grid" data-grid></div>
     </div>
   </div>
 </section>

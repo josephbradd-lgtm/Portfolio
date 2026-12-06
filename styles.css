@@ -526,3 +526,4 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .room .note{width:auto;justify-self:stretch}
 }
 @media (min-width:901px) and (max-width:1320px){ .room{--ph:clamp(330px,calc(100vh - 392px),760px)} }
+.stage .screen video{object-fit:cover}

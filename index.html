@@ -57,6 +57,7 @@
   <div class="hero__shade" aria-hidden="true"></div>
   <!-- the cut-out sits over the name, so the hood overlaps the letters -->
   <img class="hero__cut" src="media/hero-cutout.webp" alt="" aria-hidden="true" onerror="this.remove()">
+  <div class="hero__fade" aria-hidden="true"></div>
 
   <div class="hero__in">
     <h1 class="hero__name" id="hero-name"><span class="hero__first">Joseph</span> <span class="hero__last">Bradd</span><span class="sr">, AI video specialist</span></h1>
@@ -68,6 +69,7 @@
     <div class="hero__ratio" aria-hidden="true"><span>9</span><span>16</span><small>Vertical ads for every feed</small></div>
 
     <div class="hero__intro">
+      <p class="avail"><i></i>Available for new projects</p>
       <p class="eyebrow">AI video specialist</p>
       <p class="hero__lead">I make AI video ads that stop the scroll: drama scenes, animated story ads, UGC and VSLs, cut 9:16 for TikTok, Reels and Shorts.</p>
       <div class="btns">
@@ -75,6 +77,13 @@
         <a class="btn btn--glass" href="#work"><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M5 3.2v9.6c0 .6.7 1 1.2.7l7.6-4.8c.5-.3.5-1.1 0-1.4L6.2 2.5C5.7 2.2 5 2.6 5 3.2Z"/></svg> Watch the work</a>
       </div>
     </div>
+
+    <dl class="hero__stats">
+      <div><dt>Finished ads</dt><dd>11</dd></div>
+      <div><dt>Ad formats</dt><dd>4</dd></div>
+      <div><dt>Run times</dt><dd>0:17<small>to</small>2:01</dd></div>
+      <div><dt>Pipeline</dt><dd>Claude<small>+</small>MCP</dd></div>
+    </dl>
 
     <span class="plus plus--l" aria-hidden="true">+</span>
     <span class="plus plus--c" aria-hidden="true">+</span>
@@ -131,9 +140,15 @@
     </div>
 
     <div class="rail-wrap">
-      <button type="button" class="rail-arrow" data-rail-prev aria-label="Scroll the ads left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div class="rail-head">
+        <p><b data-rail-count>11</b> ads in this view</p>
+        <div class="rail-nav">
+          <button type="button" class="rail-arrow" data-rail-prev aria-label="Scroll the ads left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" class="rail-arrow" data-rail-next aria-label="Scroll the ads right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+      </div>
       <div class="rail" data-rail aria-label="Ads"></div>
-      <button type="button" class="rail-arrow" data-rail-next aria-label="Scroll the ads right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <div class="rail-track" aria-hidden="true"><i data-rail-bar></i></div>
     </div>
   </div>
 </section>
@@ -199,44 +214,65 @@
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
+<!-- ============ PROCESS: the system ============ -->
 <section class="sec process" id="process" aria-labelledby="process-h">
-  <div class="wrap process__grid">
-    <div class="process__side" data-reveal>
+  <div class="wrap">
+    <div class="sec__head" data-reveal>
       <p class="eyebrow">03 / Process</p>
-      <h2 id="process-h">Brief to finished ad <span class="outline">in five steps.</span></h2>
-      <p class="sec__lead">You see and approve each step before the next one starts, so nothing comes as a surprise.</p>
-      <p class="tools__k">Made with</p>
-      <ul class="tools">
-        <li>Claude</li><li>Google Flow</li><li>Higgsfield</li><li>Picsart</li><li>Suno</li><li>Remotion</li>
-      </ul>
+      <h2 id="process-h">One system, every ad. <span class="outline">Built in Claude.</span></h2>
+      <p class="sec__lead">The same tested steps for every style, so the faces match, the product stays right and new hooks take hours instead of days.</p>
     </div>
 
-    <ol class="steps">
-      <li class="step" data-reveal>
-        <span class="step__n">01</span>
-        <div class="step__txt"><h3>Send the brief</h3><p>Your product, who buys it, where the ad will run and any ad you like. No script yet? I write it.</p></div>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n">02</span>
-        <div class="step__txt"><h3>Approve the story</h3><p>You get the script and the shot plan. Nothing is generated until you say yes.</p></div>
-      </li>
-      <li class="step step--img" data-reveal>
-        <span class="step__n">03</span>
-        <div class="step__txt"><h3>Lock the cast</h3><p>Each character gets a reference sheet, so the face and the clothes match in every shot. You see every shot as a still first.</p></div>
-        <div class="step__img"><img src="media/step-cast.jpg" alt="A character reference sheet with a face close-up and front and back views" loading="lazy"></div>
-      </li>
-      <li class="step step--img" data-reveal>
-        <span class="step__n">04</span>
-        <div class="step__txt"><h3>Generate and edit</h3><p>The approved stills become video clips, then the cut gets its voice, music, sound and pacing.</p></div>
-        <div class="step__img"><img src="media/step-frames.jpg" alt="A grid of approved start frames for one ad" loading="lazy"></div>
-      </li>
-      <li class="step step--img" data-reveal>
-        <span class="step__n">05</span>
-        <div class="step__txt"><h3>Captions and hooks</h3><p>You pick the caption style from six options on a real frame of your ad. It ships with its opening hooks.</p></div>
-        <div class="step__img"><img src="media/step-captions.jpg" alt="Six caption styles shown on one frame of an ad" loading="lazy"></div>
-      </li>
+    <div class="sys">
+      <article class="sys__card sys__card--claude" data-reveal>
+        <p class="sys__k">A · Claude skills + MCP</p>
+        <h3>A custom Claude skill for each step of the job.</h3>
+        <p>I wrote my own Claude skills: one breaks down a reference ad, others write the script, build character sheets, plan the shots and check every clip. Through MCP, Claude connects straight to the generation platforms, so the brief, prompts, clips and edit live in one place, with nothing copied by hand between apps.</p>
+        <ul class="pills"><li>Custom Claude skills</li><li>MCP-connected platforms</li><li>Shot-by-shot review</li><li>Brief to final cut</li></ul>
+      </article>
+      <article class="sys__card" data-reveal>
+        <p class="sys__k">B · Style recipes</p>
+        <h3>A tested recipe for every look.</h3>
+        <p>Each style starts from a recipe that already works, with locked character, product and location sheets, so the first shot and the last one match.</p>
+        <ul class="pills"><li>AI drama</li><li>Street interviews</li><li>Yapper UGC</li><li>Pixar-style 3D</li><li>Animated song ads</li><li>Claymation</li><li>VSL</li></ul>
+      </article>
+      <article class="sys__card sys__card--hooks" data-reveal>
+        <p class="sys__k">C · Hook testing</p>
+        <h3>One body. Three ways in.</h3>
+        <div class="hookmap" aria-hidden="true">
+          <div class="hookmap__in"><span>Hook A</span><span>Hook B</span><span>Hook C</span></div>
+          <svg class="hookmap__lines" viewBox="0 0 60 120" preserveAspectRatio="none"><path d="M0 20C30 20 30 60 60 60M0 60H60M0 100C30 100 30 60 60 60"/></svg>
+          <div class="hookmap__body"><b>Same body</b><small>Story, proof and offer stay put</small></div>
+        </div>
+        <p>UGC ads come with several openings on one body. You run them side by side, keep the hook that holds attention and scale it without paying for a new ad.</p>
+      </article>
+    </div>
+
+    <ol class="pipe" data-reveal>
+      <li><span class="pipe__n">01</span><h3>Brief and teardown</h3><p>You send the product and an ad you like. I break down why it works: hook, pacing, angles.</p><small>WhatsApp · Email · Discord</small></li>
+      <li><span class="pipe__n">02</span><h3>Script and hooks</h3><p>The script and a stack of hooks, with every claim checked. Nothing is generated until you approve it.</p><small>Claude skills</small></li>
+      <li><span class="pipe__n">03</span><h3>Cast and look</h3><p>Character, product and location sheets get locked, so every shot keeps the same face and outfit.</p><small>Nano Banana · GPT Image · Seedream</small></li>
+      <li><span class="pipe__n">04</span><h3>Generate and check</h3><p>Start frames first, then clips, each one checked for faces, hands, product and continuity.</p><small>Kling · Veo · Seedance · Higgsfield</small></li>
+      <li><span class="pipe__n">05</span><h3>Edit, sound, captions</h3><p>Voice, music, captions in the style you pick and every hook version, exported for each feed.</p><small>Remotion · Suno · ElevenLabs</small></li>
     </ol>
+
+    <div class="proof" data-reveal>
+      <p class="proof__k">Steps 03 to 05 on one real ad: <b>Ember Bloom</b></p>
+      <div class="proof__row">
+        <figure><img src="media/step-cast.jpg" alt="Ember Bloom character sheet: face close-up, front and back views" loading="lazy"><span>Character sheet</span></figure>
+        <figure><img src="media/step-frames.jpg" alt="Ember Bloom start frames, approved before any video" loading="lazy"><span>Approved start frames</span></figure>
+        <figure class="proof__wide"><img src="media/step-captions.jpg" alt="Six caption styles, A to F, on one frame of the Ember Bloom ad" loading="lazy"><span>Six caption styles to pick from</span></figure>
+      </div>
+    </div>
+
+    <div class="kit" data-reveal>
+      <div class="kit__g"><p>Brain</p><ul><li>Claude</li><li>MCP</li><li>Custom skills</li></ul></div>
+      <div class="kit__g"><p>Image models</p><ul><li>Nano Banana</li><li>GPT Image</li><li>Seedream</li><li>Flux</li></ul></div>
+      <div class="kit__g"><p>Video models</p><ul><li>Kling</li><li>Veo</li><li>Seedance</li><li>Wan</li><li>Sora</li></ul></div>
+      <div class="kit__g"><p>Voice and music</p><ul><li>ElevenLabs</li><li>Suno</li></ul></div>
+      <div class="kit__g"><p>Platforms</p><ul><li>Higgsfield</li><li>Picsart</li></ul></div>
+      <div class="kit__g"><p>Edit</p><ul><li>Remotion</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -252,10 +288,10 @@
       <details data-reveal><summary>Can you rebuild an ad that already works?</summary><p>Yes. Send the ad. I break down its hook, shots and script, then rebuild it around your product.</p></details>
       <details data-reveal><summary>Which apps are the ads made for?</summary><p>TikTok, Instagram Reels, YouTube Shorts and Facebook. All four play 9:16 vertical video.</p></details>
       <details data-reveal><summary>What files do I get?</summary><p>Vertical 9:16 MP4 files with captions, one cut for each opening hook.</p></details>
-      <details data-reveal><summary>Are the brands in these ads real?</summary><p>No. They're practice brands made to show each format. Your ad uses your real product, name and claims.</p></details>
+      <details data-reveal><summary>Why don't I see ads made for real brands?</summary><p>The ads I make for brands are covered by NDAs, and I keep to them. So every ad here is a portfolio piece, built with made-up brands to show each format. Your ad would use your real product, name and claims, and it stays private to you in the same way.</p></details>
       <details data-reveal><summary>Are the people in the ads real?</summary><p>No. Every face and voice is made with AI, so switch on the app's AI content label when you post the ad.</p></details>
       <details data-reveal><summary>Who makes the music?</summary><p>Each song or backing track is made for the ad, so there's no stock track to license.</p></details>
-      <details data-reveal><summary>How do we talk?</summary><p>Whatever suits you: WhatsApp, email or LinkedIn. The details are just below.</p></details>
+      <details data-reveal><summary>How do we talk?</summary><p>Whatever suits you: WhatsApp, email, LinkedIn or Discord. The details are just below.</p></details>
     </div>
   </div>
 </section>
@@ -285,6 +321,11 @@
         <span class="cc__t"><b>LinkedIn</b><span>Joseph Bradd Arnoza</span></span>
         <svg class="cc__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
       </a>
+      <button type="button" class="cc" data-copy="_bardx" data-reveal>
+        <span class="cc__ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5.1-2.6c.4-4.3-.7-8-3.4-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></span>
+        <span class="cc__t"><b>Discord</b><span data-copy-label>_bardx · tap to copy</span></span>
+        <svg class="cc__go" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5V4.5A1.5 1.5 0 0 1 4.5 3h6"/></svg>
+      </button>
     </div>
     <div class="btns btns--center" data-reveal>
       <a class="btn btn--red" href="https://wa.me/639918624811" target="_blank" rel="noopener">Message me on WhatsApp <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
@@ -298,7 +339,7 @@
   <div class="foot__name" aria-hidden="true">Joseph Bradd</div>
   <div class="wrap foot__row">
     <span>© 2026 Joseph Bradd · AI video ads</span>
-    <a href="#home">Back to top ↑</a>
+    <a href="#home" class="totop" data-totop>Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 

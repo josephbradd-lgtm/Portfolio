@@ -9,7 +9,7 @@
   const ADS = [
     { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Skincare', line: 'A wife in an old stone cottage finds the jar her husband hides.', ...v('drama-second-spring', '1:43') },
     { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A firefighter recruit, told as a song.', ...v('anim-gorilla-mode', '2:01') },
-    { id: 'ember', cat: 'ugc', title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
+    { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
     { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A renter, a cream velvet sofa and a long-haired black cat.', ...v('vsl-lintlark', '1:28') },
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: "A farmer's wife catches him in the barn at five in the morning.", ...v('drama-ironhorse', '1:30') },
@@ -39,6 +39,20 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['work', 'services', 'process', 'faq', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
+  /* back-to-top lights up at the bottom of the page */
+  const totop = $('[data-totop]');
+  const atBottom = () => totop.classList.toggle('lit', innerHeight + scrollY >= document.documentElement.scrollHeight - 40);
+  atBottom(); addEventListener('scroll', atBottom, { passive: true });
+
+  /* copy the Discord name */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const label = $('[data-copy-label]', b), name = b.dataset.copy;
+    try { await navigator.clipboard.writeText(name); label.textContent = `${name} · copied`; }
+    catch { label.textContent = `${name} · copy it from here`; }
+    b.classList.add('copied');
+    setTimeout(() => { label.textContent = `${name} · tap to copy`; b.classList.remove('copied'); }, 2200);
+  }));
+
   /* ---------- reveal on scroll ---------- */
   const rev = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
@@ -61,11 +75,26 @@
     rail.innerHTML = list.map((ad, i) => {
       const m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
-      return `<button type="button" class="tile" data-i="${i}">
-        <span class="tile__img"><img src="${m.poster}" alt="" loading="lazy"><span class="tile__len">${len}</span></span>
-        <span class="tile__name">${ad.title}</span><span class="tile__cat">${CATS[ad.cat]}</span></button>`;
+      const thumb = `media/thumbs/${ad.thumb || ad.id}.jpg`;
+      return `<button type="button" class="tile" data-i="${i}" aria-label="Play ${ad.title}, ${CATS[ad.cat]}, ${len}">
+        <img src="${thumb}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'">
+        <span class="tile__now">Now playing</span><span class="tile__len">${len}</span>
+        <span class="tile__txt"><span class="tile__cat">${CATS[ad.cat]}</span><span class="tile__name">${ad.title}</span></span></button>`;
     }).join('');
   }
+
+  const railBar = $('[data-rail-bar]'), railPrev = $('[data-rail-prev]'), railNext = $('[data-rail-next]');
+  function railState() {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const p = max > 0 ? rail.scrollLeft / max : 1;
+    const w = Math.min(1, rail.clientWidth / rail.scrollWidth);
+    railBar.style.width = (w * 100) + '%';
+    railBar.style.transform = `translateX(${p * (1 - w) / w * 100}%)`;
+    railPrev.disabled = rail.scrollLeft < 4; railNext.disabled = rail.scrollLeft > max - 4;
+    rail.classList.toggle('at-end', rail.scrollLeft > max - 4);
+  }
+  rail.addEventListener('scroll', railState, { passive: true });
+  addEventListener('resize', railState);
 
   function markRail() {
     $$('.tile', rail).forEach((t, i) => t.setAttribute('aria-current', i === idx ? 'true' : 'false'));
@@ -108,7 +137,7 @@
     filter = f;
     list = f === 'all' ? ADS : ADS.filter(a => a.cat === f);
     $$('.chip').forEach(c => { const on = c.dataset.filter === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
-    renderRail(); rail.scrollLeft = 0;
+    renderRail(); rail.scrollLeft = 0; $('[data-rail-count]').textContent = list.length; railState();
     load(0, { play });
   }
 
@@ -163,4 +192,5 @@
 
   renderRail();
   load(0, { flash: false });
+  railState();
 })();

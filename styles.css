@@ -698,3 +698,6 @@ html.lb-open{overflow:hidden}
 .lib__grid{align-items:start}
 .card{align-self:start;width:100%}
 .card__t,.card__s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* tighter join between the work grid and services */
+.work{padding-bottom:clamp(28px,3vw,44px)}
+.services{padding-top:clamp(48px,5vw,72px)}

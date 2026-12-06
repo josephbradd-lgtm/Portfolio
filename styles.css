@@ -21,7 +21,7 @@
   --f-mono:"Space Mono", ui-monospace, monospace;
   --f-hand:"Caveat", "Segoe Print", cursive;
 
-  --wrap:1240px;
+  --wrap:1440px;
   --pad:clamp(20px, 4vw, 48px);
   --glow-red:0 0 0 1px rgba(255,122,69,.35), 0 6px 22px rgba(226,56,42,.45), 0 0 42px rgba(226,56,42,.28);
   --glow-red-hi:0 0 0 1px rgba(255,150,110,.55), 0 8px 28px rgba(226,56,42,.6), 0 0 64px rgba(255,90,50,.42);
@@ -80,7 +80,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .menu{display:none}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:max(100svh,680px);overflow:hidden;isolation:isolate;
+.hero{--name-size:clamp(84px,calc((min(100vw,var(--wrap) + var(--pad)*2) - var(--pad)*2) / 5.45),300px);position:relative;min-height:max(100svh,680px);overflow:hidden;isolation:isolate;
   background:
     radial-gradient(42% 70% at 74% 52%, rgba(226,56,42,.85) 0%, rgba(196,42,32,.35) 45%, transparent 70%),
     radial-gradient(30% 45% at 88% 20%, rgba(255,122,69,.55) 0%, transparent 70%),
@@ -97,7 +97,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .hero::after{right:max(14px,calc(50% - var(--wrap)/2 - 40px))}
 .hero__in{position:relative;min-height:inherit;max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:88px var(--pad) 56px;display:grid;
   grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;column-gap:24px}
-.hero__name{grid-column:1/-1;position:relative;z-index:1;font:400 clamp(84px,15.6vw,290px)/.9 var(--f-display);text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;
+.hero__name{grid-column:1/-1;position:relative;z-index:1;font:400 var(--name-size)/.9 var(--f-display);text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;
   margin:0 calc(var(--pad) * -0.4);text-align:center;filter:drop-shadow(0 14px 40px rgba(5,11,20,.25))}
 .hero__first,.hero__last{display:inline-block;padding-top:.06em;color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(90deg,#fff3e6 0%,#f8d9bd 45%,#ff9a66 100%)}
@@ -432,8 +432,8 @@ button.cc{width:100%;font:inherit;color:inherit;cursor:pointer}
 
 /* desktop: the portrait sits lower so the hood only overlaps the bottom of the name */
 @media (min-width:701px){
-  .hero__photo,.hero__photo img,.hero__cut{inset:auto 0 0 auto;top:auto;left:auto;width:auto;height:74%;max-width:none;aspect-ratio:2000/1120;object-fit:cover;object-position:50% 50%}
-  .hero__photo{position:absolute;right:0;bottom:4%}
+  .hero__photo,.hero__photo img,.hero__cut{inset:auto 0 auto auto;left:auto;width:auto;height:min(94%,calc(var(--name-size)*.9/.27));max-width:none;aspect-ratio:2000/1120;object-fit:cover;object-position:50% 50%}
+  .hero__photo{position:absolute;right:0;bottom:auto;top:calc(88px + var(--name-size)*.07)}
   .hero__photo img{position:static;display:block;height:100%;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);mask-composite:intersect}
@@ -443,7 +443,7 @@ button.cc{width:100%;font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- player scene (generated scene, keyed green screen) ---------- */
 /* The art is cropped by --cx/--cy/--cw/--ch (percent of the full image); the screen sits at --sx/--sy/--sw/--sh (percent of the full image). */
-.room{position:relative;display:block}
+.room{position:relative;display:block;max-width:1240px;margin:0 auto}
 .device{width:100%;padding:0;border-radius:0;background:none;box-shadow:none}
 .device::before,.device::after{display:none}
 .stage{--cx:3;--cy:2;--cw:94;--ch:86;--ar:1.455;--sx:35.83;--sy:20.86;--sw:23.61;--sh:46.6;

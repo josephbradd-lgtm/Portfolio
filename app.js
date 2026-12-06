@@ -9,7 +9,7 @@
   const ADS = [
     /* featured first: these play first and lead the grid */
     { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Skincare', line: 'A wife in an old stone cottage finds the jar her husband hides.', ...v('drama-second-spring', '1:43') },
-    { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
+    { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: "A farmer's wife catches him in the barn at five in the morning.", ...v('drama-ironhorse', '1:30') },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'A Highland games strongman, sung over a folk tune.', ...v('anim-glenmora', '1:26') },
@@ -60,6 +60,8 @@
   const info = $('[data-info]');
   let filter = 'all', list = ADS, idx = 0, hook = 0, shown = ADS;
   const PER_CAT = 8, ALL_TILES = 16;
+  const inCat = (a, c) => a.cat === c || (a.also || []).includes(c);
+  let tabCat = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -69,7 +71,7 @@
 
   /* real ads first, then locked tiles (client ads under NDA) up to 8 per format, 16 in All */
   function renderGrid() {
-    shown = filter === 'all' ? ADS : ADS.filter(a => a.cat === filter);
+    shown = filter === 'all' ? ADS : ADS.filter(a => inCat(a, filter));
     const real = shown.map(ad => { const i = ADS.indexOf(ad);
       const m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
@@ -80,7 +82,7 @@
         <span class="card__t">${ad.title}</span><span class="card__s">${CATS[ad.cat]} · ${ad.product}</span></button>`;
     });
     const want = filter === 'all' ? ALL_TILES : PER_CAT;
-    const pool = filter === 'all' ? ADS : ADS.filter(a => a.cat === filter);
+    const pool = filter === 'all' ? ADS : ADS.filter(a => inCat(a, filter));
     const locked = [];
     for (let k = 0; real.length + locked.length < want; k++) {
       const src = pool[(k + 1) % pool.length], m = src.hooks ? src.hooks[0] : src;
@@ -166,6 +168,8 @@
     }
   });
 
+  function markTabs() { $$('[data-tab]').forEach(t => { const on = t.dataset.tab === tabCat; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); }); }
+
   function load(i, { play = false, h = 0, flash = true } = {}) {
     idx = (i + list.length) % list.length; hook = h;
     const ad = cur(), m = media(ad);
@@ -174,7 +178,8 @@
     ch.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     fillInfo(ad);
     markGrid();
-    $$('[data-tab]').forEach(t => { const on = t.dataset.tab === ad.cat; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); });
+    if (!tabCat || !inCat(ad, tabCat)) tabCat = ad.cat;
+    markTabs();
     renderQueue();
     if (lbOpen) lbCap();
     if (flash) {
@@ -249,8 +254,9 @@
   $('[data-tabs]').addEventListener('click', e => {
     const t = e.target.closest('[data-tab]'); if (!t) return;
     e.stopPropagation();
-    if (t.dataset.tab === cur().cat) return;
-    const n = ADS.findIndex(a => a.cat === t.dataset.tab);
+    tabCat = t.dataset.tab;
+    if (inCat(cur(), tabCat)) { markTabs(); return; }
+    const n = ADS.findIndex(a => inCat(a, tabCat));
     if (n >= 0) load(n, { play: !video.paused || lbOpen });
   });
   queue.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) load(+b.dataset.q, { play: true }); });

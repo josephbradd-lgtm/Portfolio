@@ -174,6 +174,7 @@
     ch.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     fillInfo(ad);
     markGrid();
+    $$('[data-tab]').forEach(t => { const on = t.dataset.tab === ad.cat; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); });
     renderQueue();
     if (lbOpen) lbCap();
     if (flash) {
@@ -243,6 +244,14 @@
   grid.addEventListener('click', e => {
     const t = e.target.closest('.card[data-i]'); if (!t) return;
     openLb(+t.dataset.i);
+  });
+  /* TikTok-style tabs on the phone: jump to the first ad of that format */
+  $('[data-tabs]').addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (!t) return;
+    e.stopPropagation();
+    if (t.dataset.tab === cur().cat) return;
+    const n = ADS.findIndex(a => a.cat === t.dataset.tab);
+    if (n >= 0) load(n, { play: !video.paused || lbOpen });
   });
   queue.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) load(+b.dataset.q, { play: true }); });
   hooksBox.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) load(idx, { play: true, h: +b.dataset.hook }); });

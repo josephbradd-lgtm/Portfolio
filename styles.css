@@ -682,3 +682,15 @@ html.lb-open{overflow:hidden}
 .q__txt b{font-size:18px}
 .q__txt span{margin-top:6px;font-size:13px}
 .info .dock{gap:12px}
+
+/* TikTok-style format tabs at the top of the phone screen */
+.stage .screen{container-type:inline-size}
+.screen__tabs{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;justify-content:center;gap:5.5cqw;padding:15cqw 4cqw 8cqw;
+  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}
+.screen__tabs button{position:relative;pointer-events:auto;padding:1.5cqw 0;border:0;background:none;cursor:pointer;white-space:nowrap;
+  font:600 4.3cqw/1 var(--f-body),sans-serif;color:rgba(255,255,255,.62);text-shadow:0 1px 3px rgba(0,0,0,.6);transition:color .2s}
+.screen__tabs button:hover{color:rgba(255,255,255,.9)}
+.screen__tabs button.is-on{color:#fff;font-weight:800}
+.screen__tabs button.is-on::after{content:"";position:absolute;left:50%;bottom:-1.2cqw;width:6cqw;height:.9cqw;margin-left:-3cqw;border-radius:2px;background:#fff}
+.screen__tabs button{font-size:max(8.5px,4.3cqw)}
+@container (max-width:220px){ .screen__tabs{gap:4.5cqw;padding:13cqw 2cqw 7cqw} .screen__tabs .ai{display:none} .screen__tabs button{text-transform:capitalize} }

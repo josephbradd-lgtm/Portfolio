@@ -499,3 +499,30 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .room .note{width:auto}
   .work__top h2 .outline{display:block}
 }
+
+/* ---------- player: a hand holding a phone (keyed white background and green screen) ---------- */
+.room{--ph:clamp(420px,calc(100vh - 330px),760px);width:100%;max-width:1240px;display:grid;grid-template-columns:1fr auto 1fr;
+  grid-template-areas:"a dev c" "b dev d";gap:24px clamp(24px,4vw,72px);align-items:center}
+.device{grid-area:dev;width:auto}
+.stage{--cx:0;--cy:8;--cw:100;--ch:84;--ar:.893;--sx:26.83;--sy:10.5;--sw:46.25;--sh:72.12;
+  height:var(--ph);width:auto;aspect-ratio:var(--ar);overflow:visible;border-radius:0;background:none;box-shadow:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+.stage::before{content:"";position:absolute;inset:6% 4% 10%;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side at 38% 50%,rgba(61,143,179,.32),transparent),radial-gradient(closest-side at 64% 55%,rgba(226,56,42,.28),transparent);filter:blur(30px)}
+.stage .screen{background:#000}
+.stage .screen__play{width:64px;height:64px}
+.stage .screen__bar{left:9%;right:9%;bottom:3%}
+.room .note{position:relative;inset:auto;width:clamp(170px,15vw,220px);padding:24px 18px 20px;font-size:clamp(20px,1.6vw,24px)}
+.room .note strong{font-size:clamp(28px,2.2vw,34px)}
+.room .note__story{font-size:clamp(19px,1.5vw,23px)}
+.note--a,.note--b{justify-self:end}
+.note--c,.note--d{justify-self:start}
+.note--a{align-self:end}.note--c{align-self:end}.note--b{align-self:start}.note--d{align-self:start}
+.device__chin{margin-top:6px}
+@media (max-width:900px){
+  .room{grid-template-columns:1fr 1fr;grid-template-areas:"dev dev" "a c" "b d";gap:26px 16px}
+  .device{justify-self:center}
+  .stage{--ph:auto;height:auto;width:min(380px,86vw)}
+  .room .note{width:auto;justify-self:stretch}
+}
+@media (min-width:901px) and (max-width:1320px){ .room{--ph:clamp(330px,calc(100vh - 392px),760px)} }

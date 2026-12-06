@@ -106,6 +106,62 @@
     } else { hookWrap.hidden = true; hooksBox.innerHTML = ''; }
   }
 
+  const queue = $('[data-queue]');
+  function renderQueue() {
+    const n = Math.min(3, list.length - 1), out = [];
+    for (let k = 1; k <= n; k++) {
+      const j = (idx + k) % list.length, ad = list[j], m = ad.hooks ? ad.hooks[0] : ad;
+      const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
+      out.push(`<button type="button" class="q" data-q="${j}" aria-label="Play ${ad.title}">
+        <span class="q__img"><img src="media/thumbs/${ad.thumb || ad.id}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'"></span>
+        <span class="q__txt"><b>${ad.title}</b><span>${CATS[ad.cat]} · ${len}</span></span></button>`);
+    }
+    queue.innerHTML = out.join('');
+  }
+
+  /* lightbox: the phone floats over a blurred page */
+  const lb = $('[data-lb]'), lbSlot = $('[data-lb-slot]'), stageEl = $('[data-stage]'), device = $('.device');
+  let lbOpen = false, lastFocus = null;
+  function lbCap() {
+    const ad = cur(), m = media(ad);
+    $('[data-lb-title]').textContent = ad.title;
+    $('[data-lb-meta]').textContent = `${CATS[ad.cat]} · ${ad.product} · ${m.len}`;
+  }
+  function openLb(i) {
+    lastFocus = document.activeElement;
+    device.style.height = device.offsetHeight + 'px';
+    lbSlot.appendChild(stageEl);
+    lb.hidden = false; lbOpen = true;
+    document.documentElement.classList.add('lb-open');
+    requestAnimationFrame(() => lb.classList.add('is-in'));
+    load(i, { play: true });
+    $('.lb__x', lb).focus({ preventScroll: true });
+  }
+  function closeLb() {
+    if (!lbOpen) return;
+    lbOpen = false; video.pause();
+    lb.classList.remove('is-in');
+    document.documentElement.classList.remove('lb-open');
+    const done = () => { lb.hidden = true; device.appendChild(stageEl); device.style.height = ''; };
+    if (reduce) done(); else setTimeout(done, 260);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  $$('[data-lb-close]', lb).forEach(b => b.addEventListener('click', closeLb));
+  $('[data-lb-prev]').addEventListener('click', () => load(idx - 1, { play: true }));
+  $('[data-lb-next]').addEventListener('click', () => load(idx + 1, { play: true }));
+  document.addEventListener('keydown', e => {
+    if (!lbOpen) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') load(idx + 1, { play: true });
+    else if (e.key === 'ArrowLeft') load(idx - 1, { play: true });
+    else if (e.key === 'Tab') {
+      const f = $$('button:not([hidden])', lb).filter(b => b.offsetParent !== null);
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
   function load(i, { play = false, h = 0, flash = true } = {}) {
     idx = (i + list.length) % list.length; hook = h;
     const ad = cur(), m = media(ad);
@@ -114,6 +170,8 @@
     ch.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     fillInfo(ad);
     markGrid();
+    renderQueue();
+    if (lbOpen) lbCap();
     if (flash) {
       stat.classList.remove('go'); void stat.offsetWidth; stat.classList.add('go');
       info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
@@ -166,9 +224,9 @@
   /* a card in the grid plays in the phone */
   grid.addEventListener('click', e => {
     const t = e.target.closest('.card[data-i]'); if (!t) return;
-    load(+t.dataset.i, { play: true });
-    document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    openLb(+t.dataset.i);
   });
+  queue.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) load(+b.dataset.q, { play: true }); });
   hooksBox.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) load(idx, { play: true, h: +b.dataset.hook }); });
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.filter)));
 
@@ -179,7 +237,7 @@
   }));
 
   /* pause when the player scrolls out of view */
-  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !video.paused) video.pause(); }), { threshold: .15 }).observe(screen);
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !lbOpen && !video.paused) video.pause(); }), { threshold: .15 }).observe(screen);
 
   renderGrid();
   load(0, { flash: false });

@@ -481,3 +481,21 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .logo{transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .top:not(.is-scrolled):not(.menu-open) .logo{opacity:0;transform:translateY(-6px);pointer-events:none}
 .mcp{padding-top:clamp(40px,5vw,72px);scroll-margin-top:70px}
+
+/* work: heading, filters and the whole player fit in one screen */
+.work{padding-top:clamp(32px,4vw,48px);scroll-margin-top:64px}
+.work__top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-bottom:22px}
+.work__top .sec__head{margin:0}
+.work__top h2{font-size:clamp(44px,5vw,78px)}
+.work__top h2 .outline{display:inline}
+.work__top .chips{margin:0}
+.room{--ar:1.455;width:min(100%,clamp(460px,calc((100vh - 368px) * var(--ar)),1240px))}
+.device__chin{margin-top:12px}
+.room .note{width:clamp(140px,16.5%,200px);padding:20px 14px 16px;font-size:clamp(18px,1.7vw,24px)}
+.room .note strong{font-size:clamp(24px,2.3vw,34px)}
+.room .note__story{font-size:clamp(17px,1.6vw,24px)}
+@media (max-width:900px){
+  .room{width:100%}
+  .room .note{width:auto}
+  .work__top h2 .outline{display:block}
+}

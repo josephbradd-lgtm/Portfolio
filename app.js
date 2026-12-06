@@ -203,9 +203,6 @@
     muteBtn.classList.toggle('is-on', video.muted); muteBtn.setAttribute('aria-pressed', video.muted);
     muteBtn.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
   });
-  $('[data-full]').addEventListener('click', () => {
-    if (video.requestFullscreen) video.requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-  });
   const bar = $('[data-bar]');
   bar.setAttribute('role', 'slider'); bar.setAttribute('tabindex', '0');
   bar.setAttribute('aria-label', 'Seek'); bar.setAttribute('aria-valuemin', '0');

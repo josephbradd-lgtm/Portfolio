@@ -340,8 +340,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .contact .sec__head{margin-left:auto;margin-right:auto}
 .contact .sec__lead{margin-left:auto;margin-right:auto}
 .contact__grid{position:relative;display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;gap:16px;text-align:left}
-button.cc{width:100%;font:inherit;color:inherit;cursor:pointer}
-.cc.copied{border-color:rgba(61,220,132,.5)}
 .cc{display:flex;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:6px;background:rgba(8,19,34,.7);text-decoration:none;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .3s var(--ease),border-color .3s,box-shadow .35s}
 .cc:hover{transform:translateY(-3px);border-color:rgba(255,122,69,.45);box-shadow:0 0 0 1px rgba(255,122,69,.2),0 14px 40px -10px rgba(226,56,42,.45)}

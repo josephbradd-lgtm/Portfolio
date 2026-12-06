@@ -45,15 +45,6 @@
   const atBottom = () => totop.classList.toggle('lit', innerHeight + scrollY >= document.documentElement.scrollHeight - 40);
   atBottom(); addEventListener('scroll', atBottom, { passive: true });
 
-  /* copy the Discord name */
-  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    const label = $('[data-copy-label]', b), name = b.dataset.copy;
-    try { await navigator.clipboard.writeText(name); label.textContent = `${name} · copied`; }
-    catch { label.textContent = `${name} · copy it from here`; }
-    b.classList.add('copied');
-    setTimeout(() => { label.textContent = `${name} · tap to copy`; b.classList.remove('copied'); }, 2200);
-  }));
-
   /* ---------- reveal on scroll ---------- */
   const rev = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }

@@ -34,12 +34,12 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
   const navLinks = $$('.nav a');
-  /* the section crossing the middle of the screen lights its link (FAQ and Contact light none) */
+  /* the section crossing the middle of the screen lights its link (Contact lights none) */
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id ? 'true' : 'false'));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['home', 'work', 'services', 'process', 'mcp', 'faq', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+  ['home', 'work', 'services', 'process', 'mcp', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
   /* back-to-top lights up at the bottom of the page */
   const totop = $('[data-totop]');
@@ -273,6 +273,12 @@
   /* pause when the player scrolls out of view */
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !lbOpen && !video.paused) video.pause(); }), { threshold: .15 }).observe(screen);
 
+
+  // tools strip: close the platforms dropdown on an outside click or Esc
+  document.querySelectorAll('[data-kit-dd]').forEach(dd => {
+    document.addEventListener('click', e => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.open = false; dd.querySelector('summary').focus(); } });
+  });
   renderGrid();
   load(0, { flash: false });
 })();

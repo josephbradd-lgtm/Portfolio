@@ -302,7 +302,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .hookmap__body{padding:14px;border:1px solid rgba(255,122,69,.4);border-radius:6px;background:rgba(226,56,42,.08);box-shadow:0 0 24px rgba(226,56,42,.18)}
 .hookmap__body b{display:block;font:600 16px/1.2 var(--f-body);color:#fff}
 .hookmap__body small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
-.pipe{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.pipe{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pipe li:nth-child(3n)::after{display:none}
 .pipe li{position:relative;display:flex;flex-direction:column;padding:22px 20px;border:1px solid var(--line);border-radius:8px;background:rgba(13,29,49,.5)}
 .pipe li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:34px;width:10px;height:10px;border-top:1.5px solid var(--orange-400);border-right:1.5px solid var(--orange-400);transform:rotate(45deg);z-index:1}
 .pipe__n{font:400 36px/.9 var(--f-display);color:transparent;-webkit-text-stroke:1.2px var(--orange-400)}
@@ -707,3 +708,24 @@ html.lb-open{overflow:hidden}
 .work.sec{padding-top:clamp(32px,4vw,48px)}
 /* round the video to the phone screen so its square corners never show past the frame */
 .stage .screen{border-radius:13% / 6.2%;overflow:hidden}
+
+/* tools strip: platforms dropdown */
+.kit__dd{position:relative}
+.kit__dd{margin-top:12px}
+.kit__dd summary{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;font:500 13px/1 var(--f-body);color:var(--ink);background:rgba(5,11,20,.5);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.kit__dd summary::-webkit-details-marker{display:none}
+.kit__dd summary:hover,.kit__dd[open] summary{border-color:rgba(255,122,69,.5);color:#fff}
+.kit__dd summary svg{width:12px;height:12px;transition:transform .2s}
+.kit__dd[open] summary svg{transform:rotate(180deg)}
+.kit__dd summary:focus-visible{outline:2px solid var(--orange-400);outline-offset:2px}
+.kit__dd ul{position:absolute;z-index:20;top:calc(100% + 8px);left:0;width:250px;max-width:none;margin:0;padding:12px;display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--line);border-radius:8px;background:#0b1626;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+
+/* tools strip: even 3 x 2 grid */
+.kit{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;column-gap:32px;row-gap:0;padding:0 26px}
+.kit__g{padding:22px 0}
+.kit__g:nth-child(n+4){border-top:1px solid var(--line)}
+.kit__g ul{max-width:none}
+@media (max-width:700px){
+  .kit{grid-template-columns:1fr 1fr;column-gap:20px}
+  .kit__g:nth-child(n+3){border-top:1px solid var(--line)}
+}

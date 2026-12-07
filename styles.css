@@ -794,3 +794,6 @@ html.lb-open{overflow:hidden}
 }
 /* a slow cross-fade is not motion, so it stays gentle when "reduce motion" is on */
 @media (prefers-reduced-motion:reduce){ .hero__styles picture,.hero__cuts img,.hero__cut{transition-duration:2.4s!important} }
+
+/* phone: the name starts level with the Menu button */
+@media (max-width:700px){ .hero__in{padding-top:16px} }

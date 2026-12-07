@@ -705,3 +705,5 @@ html.lb-open{overflow:hidden}
 .sec:not(.hero){padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(28px,3vw,44px)}
 .contact.sec{padding-bottom:clamp(48px,5vw,72px)}
 .work.sec{padding-top:clamp(32px,4vw,48px)}
+/* round the video to the phone screen so its square corners never show past the frame */
+.stage .screen{border-radius:13% / 6.2%;overflow:hidden}

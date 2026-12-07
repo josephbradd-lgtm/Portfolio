@@ -291,6 +291,47 @@
     say('Opening Gmail · ' + to);
     if (navigator.clipboard) navigator.clipboard.writeText(to).then(() => say('Opening Gmail · address copied: ' + to), () => {});
   }));
+
+  // hero: the portrait fades through other styles, then back to the real photo, and loops
+  (() => {
+    const box = document.querySelector('[data-styles]'), cuts = document.querySelector('[data-style-cuts]'), hero = document.querySelector('.hero');
+    if (!box || !hero) return;
+    const STYLES = ['pixar', 'renaissance', 'viking', 'samurai', 'victorian', 'seventies'];
+    const REAL_MS = 6500, STYLE_MS = 4500;
+    const layers = STYLES.map(n => {
+      const pic = document.createElement('picture');
+      pic.innerHTML = `<source media="(max-width: 700px)" srcset="media/hero-styles/${n}-tall.webp" type="image/webp"><img src="media/hero-styles/${n}-wide.jpg" alt="" loading="lazy" decoding="async">`;
+      box.appendChild(pic);
+      let cut = null;
+      if (cuts) { cut = new Image(); cut.alt = ''; cut.loading = 'lazy'; cut.decoding = 'async'; cut.src = `media/hero-styles/${n}.webp`; cuts.appendChild(cut); }
+      return { pic, img: pic.querySelector('img'), cut };
+    });
+    const ready = l => l.img.decode().then(() => l.cut && getComputedStyle(cuts).display !== 'none' ? l.cut.decode() : null).then(() => true, () => false);
+    let i = -1, timer = null, busy = false, visible = true;
+    const show = k => {
+      layers.forEach((l, n) => { l.pic.classList.toggle('is-on', n === k); if (l.cut) l.cut.classList.toggle('is-on', n === k); });
+      hero.classList.toggle('is-styled', k >= 0);
+    };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(step, i < 0 ? REAL_MS : STYLE_MS); };
+    const resume = () => { if (visible && !document.hidden && !timer && !busy) schedule(); };
+    async function step() {
+      timer = null;
+      if (!visible || document.hidden) return;          // paused; resume() restarts it
+      busy = true;
+      let next = i + 1 < layers.length ? i + 1 : -1;
+      if (next >= 0) {
+        const l = layers[next];
+        l.img.loading = 'eager'; if (l.cut) l.cut.loading = 'eager';
+        if (!(await ready(l))) next = -1;               // not loaded: show the real photo instead
+      }
+      busy = false;
+      i = next; show(i);
+      if (!timer) schedule();
+    }
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; resume(); }, { threshold: .2 }).observe(hero);
+    document.addEventListener('visibilitychange', resume);
+    schedule();
+  })();
   renderGrid();
   load(0, { flash: false });
 })();

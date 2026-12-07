@@ -797,3 +797,7 @@ html.lb-open{overflow:hidden}
 
 /* phone: the name starts level with the Menu button */
 @media (max-width:700px){ .hero__in{padding-top:16px} }
+
+/* ---------- light media protection + copyright line ---------- */
+img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:700px){ .foot__copy{text-align:center;line-height:1.6} }

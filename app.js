@@ -334,6 +334,10 @@
     layers[0].img.loading = 'eager'; if (layers[0].cut) layers[0].cut.loading = 'eager';
     schedule();
   })();
+  // light protection: no right-click menu or dragging on photos and videos (the rest of the page is untouched)
+  const isMedia = el => el && el.closest && el.closest('img, video, picture, .hero__styles, .hero__cuts');
+  document.addEventListener('contextmenu', e => { if (isMedia(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (isMedia(e.target)) e.preventDefault(); });
   renderGrid();
   load(0, { flash: false });
 })();

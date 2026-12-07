@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="styles.css?v=20261226">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -130,7 +130,7 @@
         <div class="stage" data-stage data-scene="phone">
           <div class="stage__art">
             <div class="screen" data-screen>
-              <video data-video playsinline preload="metadata"></video>
+              <video data-video playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video>
               <div class="screen__tabs" data-tabs role="group" aria-label="Jump to a format">
                 <button type="button" data-tab="drama"><span class="ai">AI </span>drama</button>
                 <button type="button" data-tab="anim"><span class="ai">AI </span>animation</button>
@@ -356,12 +356,12 @@
 <footer class="foot">
   <div class="foot__name" aria-hidden="true">Joseph Bradd</div>
   <div class="wrap foot__row">
-    <span>© 2026 Joseph Bradd · AI video ads</span>
+    <span class="foot__copy">© 2026 Joseph Bradd · All work shown is my own · Please do not reuse without permission</span>
     <a href="#home" class="totop" data-totop>Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
-<script src="app.js?v=20261225" defer></script>
+<script src="app.js?v=20261226" defer></script>
 <div class="lb" data-lb hidden>
   <div class="lb__bg" data-lb-close></div>
   <button type="button" class="lb__x" data-lb-close aria-label="Close the player"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>

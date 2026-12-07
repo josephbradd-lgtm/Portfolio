@@ -8,18 +8,18 @@
   const v = (name, len) => ({ src: `media/${name}.mp4`, poster: `media/${name}.jpg`, len });
   const ADS = [
     /* featured first: these play first and lead the grid */
-    { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Skincare', line: 'A wife in an old stone cottage finds the jar her husband hides.', ...v('drama-second-spring', '1:43') },
-    { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'A testimonial with B-roll. One body, three opening hooks.',
+    { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Supplement', line: 'A daily supplement for women in their 40s, in an amber glass jar.', ...v('drama-second-spring', '1:43') },
+    { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'Daily gummies, taken with morning coffee, that bring the spark back.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
-    { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: "A farmer's wife catches him in the barn at five in the morning.", ...v('drama-ironhorse', '1:30') },
-    { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'A Highland games strongman, sung over a folk tune.', ...v('anim-glenmora', '1:26') },
-    { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A firefighter recruit, told as a song.', ...v('anim-gorilla-mode', '2:01') },
-    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A renter, a cream velvet sofa and a long-haired black cat.', ...v('vsl-lintlark', '1:28') },
-    { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'A lifter in Manila talks from his car.', ...v('ugc-car-yapper', '0:37') },
-    { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: 'Two flatmates fight over one tube of face cream after a shave.', ...v('drama-skincare', '1:27') },
-    { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: "A grandmother who can't sleep, told at night.", ...v('anim-everly', '1:09') },
-    { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Story ad', line: 'An old man with wings walks a young woman through a city street.', ...v('vsl-sparewing', '1:00') },
-    { id: 'recrown', cat: 'anim', title: 'Recrown', product: 'Hair drops', line: "A grandmother's hair grows back, week by week.", ...v('anim-recrown', '1:34') },
+    { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', ...v('drama-ironhorse', '1:30') },
+    { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'Glenmora debloat drops that ease bloating, so the kilt pin fits again.', ...v('anim-glenmora', '1:26') },
+    { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A pre-workout powder. One tub, 40 servings, 40 training sessions.', ...v('anim-gorilla-mode', '2:01') },
+    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', ...v('vsl-lintlark', '1:28') },
+    { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'An AI coaching app that builds every workout around your body.', ...v('ugc-car-yapper', '0:37') },
+    { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: "A men's face cream for after shaving that doesn't leave skin shiny.", ...v('drama-skincare', '1:27') },
+    { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: 'Pumpkin seed oil soft gels for sleeping through the night.', ...v('anim-everly', '1:09') },
+    { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Phone app', line: 'A phone app that looks out for you, so your guardian angel can take a day off.', ...v('vsl-sparewing', '1:00') },
+    { id: 'recrown', cat: 'anim', title: 'Recrown', product: 'Hair drops', line: 'Hair drops for thinning hair, so it grows back thicker.', ...v('anim-recrown', '1:34') },
   ];
 
   /* ---------- header, menu, scrollspy ---------- */

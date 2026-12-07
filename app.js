@@ -279,6 +279,18 @@
     document.addEventListener('click', e => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
     dd.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.open = false; dd.querySelector('summary').focus(); } });
   });
+
+  // email: open a Gmail message in a new tab and copy the address (mailto needs a mail app, most visitors have none)
+  const toast = document.querySelector('[data-toast]');
+  let toastT;
+  const say = msg => { if (!toast) return; toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 3200); };
+  document.querySelectorAll('[data-mail]').forEach(a => a.addEventListener('click', e => {
+    const to = a.getAttribute('href').replace(/^mailto:/, '');
+    e.preventDefault();
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent('Ad project'), '_blank', 'noopener');
+    say('Opening Gmail · ' + to);
+    if (navigator.clipboard) navigator.clipboard.writeText(to).then(() => say('Opening Gmail · address copied: ' + to), () => {});
+  }));
   renderGrid();
   load(0, { flash: false });
 })();

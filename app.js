@@ -297,7 +297,7 @@
     const box = document.querySelector('[data-styles]'), cuts = document.querySelector('[data-style-cuts]'), hero = document.querySelector('.hero');
     if (!box || !hero) return;
     const STYLES = ['pixar', 'renaissance', 'viking', 'samurai', 'victorian', 'seventies'];
-    const REAL_MS = 6500, STYLE_MS = 4500;
+    const REAL_MS = 6500, STYLE_MS = 4500, FIRST_MS = 2500;   // the first change comes sooner after the page opens
     const layers = STYLES.map(n => {
       const pic = document.createElement('picture');
       pic.innerHTML = `<source media="(max-width: 700px)" srcset="media/hero-styles/${n}-tall.webp" type="image/webp"><img src="media/hero-styles/${n}-wide.jpg" alt="" loading="lazy" decoding="async">`;
@@ -307,12 +307,12 @@
       return { pic, img: pic.querySelector('img'), cut };
     });
     const ready = l => l.img.decode().then(() => l.cut && getComputedStyle(cuts).display !== 'none' ? l.cut.decode() : null).then(() => true, () => false);
-    let i = -1, timer = null, busy = false, visible = true;
+    let i = -1, timer = null, busy = false, visible = true, first = true;
     const show = k => {
       layers.forEach((l, n) => { l.pic.classList.toggle('is-on', n === k); if (l.cut) l.cut.classList.toggle('is-on', n === k); });
       hero.classList.toggle('is-styled', k >= 0);
     };
-    const schedule = () => { clearTimeout(timer); timer = setTimeout(step, i < 0 ? REAL_MS : STYLE_MS); };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(step, i >= 0 ? STYLE_MS : first ? FIRST_MS : REAL_MS); };
     const resume = () => { if (visible && !document.hidden && !timer && !busy) schedule(); };
     async function step() {
       timer = null;
@@ -325,11 +325,13 @@
         if (!(await ready(l))) next = -1;               // not loaded: show the real photo instead
       }
       busy = false;
-      i = next; show(i);
+      i = next; show(i); if (i >= 0) first = false;
       if (!timer) schedule();
     }
     new IntersectionObserver(es => { visible = es[0].isIntersecting; resume(); }, { threshold: .2 }).observe(hero);
     document.addEventListener('visibilitychange', resume);
+    // load the first style straight away, so it is ready when its turn comes
+    layers[0].img.loading = 'eager'; if (layers[0].cut) layers[0].cut.loading = 'eager';
     schedule();
   })();
   renderGrid();

@@ -8,13 +8,18 @@
   const v = (name, len) => ({ src: `media/${name}.mp4`, poster: `media/${name}.jpg`, len });
   const ADS = [
     /* featured first: these play first and lead the grid */
-    { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Supplement', line: 'A daily supplement for women in their 40s, in an amber glass jar.', ...v('drama-second-spring', '1:43') },
+    { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Supplement', line: 'A daily supplement for women in their 40s, in an amber glass jar.', 
+      hooks: [{ label: 'A', ...v('drama-second-spring', '1:43') }, { label: 'B', ...v('drama-second-spring-B', '1:48') }, { label: 'C', ...v('drama-second-spring-C', '1:49') }] },
     { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'Daily gummies, taken with morning coffee, that bring the spark back.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
-    { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', ...v('drama-ironhorse', '1:30') },
+    { id: 'sootless', cat: 'vsl', title: 'Sootless', product: 'Face wash', line: 'A foam face wash for firefighters that turns grey as it lifts the soot.',
+      hooks: [{ label: 'A', ...v('vsl-sootless', '0:17') }, { label: 'B', ...v('vsl-sootless-B', '0:20') }, { label: 'C', ...v('vsl-sootless-C', '0:20') }] },
+    { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', 
+      hooks: [{ label: 'A', ...v('drama-ironhorse', '1:30') }, { label: 'B', ...v('drama-ironhorse-B', '1:33') }, { label: 'C', ...v('drama-ironhorse-C', '1:31') }] },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'Glenmora debloat drops that ease bloating, so the kilt pin fits again.', ...v('anim-glenmora', '1:26') },
     { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A pre-workout powder. One tub, 40 servings, 40 training sessions.', ...v('anim-gorilla-mode', '2:01') },
-    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', ...v('vsl-lintlark', '1:28') },
+    { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', 
+      hooks: [{ label: 'A', ...v('vsl-lintlark', '1:28') }, { label: 'B', ...v('vsl-lintlark-B', '1:25') }, { label: 'C', ...v('vsl-lintlark-C', '1:25') }] },
     { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'An AI coaching app that builds every workout around your body.', ...v('ugc-car-yapper', '0:37') },
     { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: "A men's face cream for after shaving that doesn't leave skin shiny.", ...v('drama-skincare', '1:27') },
     { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: 'Pumpkin seed oil soft gels for sleeping through the night.', ...v('anim-everly', '1:09') },
@@ -56,7 +61,7 @@
   const video = $('[data-video]'), screen = $('[data-screen]'), grid = $('[data-grid]');
   const playBtn = $('[data-play]'), bigPlay = $('[data-bigplay]'), muteBtn = $('[data-mute]');
   const ch = $('[data-ch]'), time = $('[data-time]'), prog = $('[data-progress]');
-  const stat = $('[data-static]'), live = $('[data-live]'), hooksBox = $('[data-hooks]'), hookWrap = $('[data-hookwrap]');
+  const stat = $('[data-static]'), live = $('[data-live]'), hooksBox = $('[data-hooks]'), hookWrap = $('[data-hookwrap]'), screenHooks = $('[data-screen-hooks]');
   const info = $('[data-info]');
   let filter = 'all', list = ADS, idx = 0, hook = 0, shown = ADS;
   const PER_CAT = 8, ALL_TILES = 16;
@@ -107,7 +112,9 @@
     if (ad.hooks) {
       hookWrap.hidden = false;
       hooksBox.innerHTML = ad.hooks.map((h, i) => `<button type="button" data-hook="${i}" aria-pressed="${i === hook}" aria-label="Play hook ${h.label}">Hook ${h.label}</button>`).join('');
-    } else { hookWrap.hidden = true; hooksBox.innerHTML = ''; }
+      screenHooks.hidden = false;
+      screenHooks.innerHTML = '<span class="screen__hooks-k">Hooks</span>' + ad.hooks.map((h, i) => `<button type="button" data-hook="${i}" aria-pressed="${i === hook}" aria-label="Play hook ${h.label}">${h.label}</button>`).join('');
+    } else { hookWrap.hidden = true; hooksBox.innerHTML = ''; screenHooks.hidden = true; screenHooks.innerHTML = ''; }
   }
 
   const queue = $('[data-queue]');
@@ -129,7 +136,7 @@
   function lbCap() {
     const ad = cur(), m = media(ad);
     $('[data-lb-title]').textContent = ad.title;
-    $('[data-lb-meta]').textContent = `${CATS[ad.cat]} · ${ad.product} · ${m.len}`;
+    $('[data-lb-meta]').textContent = `${CATS[ad.cat]} · ${ad.product} · ${ad.hooks ? `Hook ${m.label} of ${ad.hooks.length}` : m.len}`;
   }
   function openLb(i) {
     lastFocus = document.activeElement;
@@ -260,7 +267,7 @@
     if (n >= 0) load(n, { play: !video.paused || lbOpen });
   });
   queue.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) load(+b.dataset.q, { play: true }); });
-  hooksBox.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) load(idx, { play: true, h: +b.dataset.hook }); });
+  [hooksBox, screenHooks].forEach(box => box.addEventListener('click', e => { const b = e.target.closest('[data-hook]'); if (b) { e.stopPropagation(); load(idx, { play: true, h: +b.dataset.hook }); } }));
   $$('.chip').forEach(c => c.addEventListener('click', () => setFilter(c.dataset.filter)));
 
   /* service cards: filter the grid to that format and play its first (featured) ad in the lightbox */

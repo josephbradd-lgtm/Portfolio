@@ -801,3 +801,16 @@ html.lb-open{overflow:hidden}
 /* ---------- light media protection + copyright line ---------- */
 img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:700px){ .foot__copy{text-align:center;line-height:1.6} }
+
+/* hook picker on the phone screen, under the format tabs (shows in the page and the full-screen player) */
+.screen__hooks{position:absolute;left:50%;top:27cqw;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:1.6cqw;
+  padding:1.2cqw 1.4cqw 1.2cqw 3.2cqw;border-radius:999px;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.screen__hooks[hidden]{display:none}
+.screen__hooks-k{margin-right:.8cqw;font:700 max(7.5px,3.3cqw)/1 var(--f-body),sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.screen__hooks button{width:max(18px,7.6cqw);height:max(18px,7.6cqw);padding:0;border:0;border-radius:50%;cursor:pointer;
+  font:800 max(8px,3.8cqw)/1 var(--f-body),sans-serif;color:#fff;background:rgba(255,255,255,.14);transition:background .2s,color .2s,transform .15s}
+.screen__hooks button:hover{background:rgba(255,255,255,.3)}
+.screen__hooks button:active{transform:scale(.92)}
+.screen__hooks button[aria-pressed="true"]{background:#fff;color:#111}
+.screen__hooks button:focus-visible{outline:2px solid #fff;outline-offset:2px}

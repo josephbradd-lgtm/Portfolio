@@ -1,4 +1,6 @@
 /* Joseph Bradd portfolio: header, menu, reveal, and the screening room player. */
+/* bump THUMBS_V whenever a thumbnail image changes, so browsers fetch the new picture */
+const THUMBS_V = '20261208';
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -80,7 +82,7 @@
     const real = shown.map(ad => { const i = ADS.indexOf(ad);
       const m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
-      const thumb = `media/thumbs/${ad.thumb || ad.id}.jpg`;
+      const thumb = `media/thumbs/${ad.thumb || ad.id}.jpg?v=${THUMBS_V}`;
       return `<button type="button" class="card" data-i="${i}" aria-label="Play ${ad.title}, ${CATS[ad.cat]}, ${len}">
         <span class="card__img"><img src="${thumb}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'">
         <span class="card__len">${len}</span><span class="card__now">Now playing</span></span>
@@ -124,7 +126,7 @@
       const j = (idx + k) % list.length, ad = list[j], m = ad.hooks ? ad.hooks[0] : ad;
       const len = ad.hooks ? `${ad.hooks.length} hooks` : ad.len;
       out.push(`<button type="button" class="q" data-q="${j}" aria-label="Play ${ad.title}">
-        <span class="q__img"><img src="media/thumbs/${ad.thumb || ad.id}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'"></span>
+        <span class="q__img"><img src="media/thumbs/${ad.thumb || ad.id}.jpg?v=${THUMBS_V}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${m.poster}'"></span>
         <span class="q__txt"><b>${ad.title}</b><span>${CATS[ad.cat]} · ${len}</span></span></button>`);
     }
     queue.innerHTML = out.join('');

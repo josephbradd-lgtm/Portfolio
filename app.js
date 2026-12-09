@@ -1,6 +1,6 @@
 /* Joseph Bradd portfolio: header, menu, reveal, and the screening room player. */
 /* bump THUMBS_V whenever a thumbnail image changes, so browsers fetch the new picture */
-const THUMBS_V = '20261208';
+const THUMBS_V = '20261210';
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -18,6 +18,7 @@ const THUMBS_V = '20261208';
       hooks: [{ label: 'A', ...v('vsl-sootless', '0:17') }, { label: 'B', ...v('vsl-sootless-B', '0:20') }, { label: 'C', ...v('vsl-sootless-C', '0:20') }] },
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', 
       hooks: [{ label: 'A', ...v('drama-ironhorse', '1:30') }, { label: 'B', ...v('drama-ironhorse-B', '1:33') }, { label: 'C', ...v('drama-ironhorse-C', '1:31') }] },
+    { id: 'belt-notch', cat: 'drama', title: 'The Belt Notch', product: 'Supplement', line: "SOLVÉRA daily metabolic capsules, for the hidden belly fat the scale doesn't show.", ...v('drama-belt-notch', '1:33') },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'Glenmora debloat drops that ease bloating, so the kilt pin fits again.', ...v('anim-glenmora', '1:26') },
     { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A pre-workout powder. One tub, 40 servings, 40 training sessions.', ...v('anim-gorilla-mode', '2:01') },
     { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', 

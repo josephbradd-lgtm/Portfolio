@@ -7,11 +7,11 @@ const THUMBS_V = '20261210';
 
   /* ---------- the ads ---------- */
   const CATS = { drama: 'AI drama', anim: 'AI animation', ugc: 'UGC', vsl: 'VSL' };
-  const v = (name, len) => ({ src: `media/${name}.mp4`, poster: `media/${name}.jpg`, len });
+  const v = (name, len, ver) => ({ src: `media/${name}.mp4${ver ? '?v=' + ver : ''}`, poster: `media/${name}.jpg${ver ? '?v=' + ver : ''}`, len });
   const ADS = [
     /* featured first: these play first and lead the grid */
     { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Supplement', line: 'A daily supplement for women in their 40s, in an amber glass jar.', 
-      hooks: [{ label: 'A', ...v('drama-second-spring', '1:43') }, { label: 'B', ...v('drama-second-spring-B', '1:48') }, { label: 'C', ...v('drama-second-spring-C', '1:49') }] },
+      hooks: [{ label: 'A', ...v('drama-second-spring', '1:43', 2) }, { label: 'B', ...v('drama-second-spring-B', '1:48', 2) }, { label: 'C', ...v('drama-second-spring-C', '1:49', 2) }] },
     { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'Daily gummies, taken with morning coffee, that bring the spark back.',
       hooks: [{ label: 'A', ...v('ugc-ember-bloom', '0:17') }, { label: 'B', ...v('ugc-ember-bloom-B', '0:19') }, { label: 'C', ...v('ugc-ember-bloom-C', '0:18') }] },
     { id: 'sootless', cat: 'vsl', title: 'Sootless', product: 'Face wash', line: 'A foam face wash for firefighters that turns grey as it lifts the soot.',

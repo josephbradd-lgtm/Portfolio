@@ -1,6 +1,6 @@
 /* Joseph Bradd portfolio: header, menu, reveal, and the screening room player. */
 /* bump THUMBS_V whenever a thumbnail image changes, so browsers fetch the new picture */
-const THUMBS_V = '20261210';
+const THUMBS_V = '20261218';
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,13 +19,17 @@ const THUMBS_V = '20261210';
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', 
       hooks: [{ label: 'A', ...v('drama-ironhorse', '1:30') }, { label: 'B', ...v('drama-ironhorse-B', '1:33') }, { label: 'C', ...v('drama-ironhorse-C', '1:31') }] },
     { id: 'belt-notch', cat: 'drama', title: 'The Belt Notch', product: 'Supplement', line: "SOLVÉRA daily metabolic capsules, for the hidden belly fat the scale doesn't show.", ...v('drama-belt-notch', '1:33') },
+    { id: 'rain-call', cat: 'drama', title: 'Rain Call', product: 'Supplement', line: 'Gravel & Root aged black ginger and cocoa capsules, two every morning.', ...v('drama-rain-call', '1:29') },
+    { id: 'torch-song', cat: 'anim', title: 'Torch Song', product: 'Digestive drops', line: 'TORCH digestive drops that ease bloating, sung by a 1950s nightclub singer.', ...v('anim-torch-song', '1:29') },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'Glenmora debloat drops that ease bloating, so the kilt pin fits again.', ...v('anim-glenmora', '1:26') },
     { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A pre-workout powder. One tub, 40 servings, 40 training sessions.', ...v('anim-gorilla-mode', '2:01') },
+    { id: 'arms-length', cat: 'anim', title: "Arm's Length", product: 'Deodorant drops', line: 'CLEAN OPS internal deodorant drops, so a soldier home from duty can hug his daughter.', ...v('anim-arms-length', '1:33') },
     { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', 
       hooks: [{ label: 'A', ...v('vsl-lintlark', '1:28') }, { label: 'B', ...v('vsl-lintlark-B', '1:25') }, { label: 'C', ...v('vsl-lintlark-C', '1:25') }] },
     { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'An AI coaching app that builds every workout around your body.', ...v('ugc-car-yapper', '0:37') },
     { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: "A men's face cream for after shaving that doesn't leave skin shiny.", ...v('drama-skincare', '1:27') },
     { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: 'Pumpkin seed oil soft gels for sleeping through the night.', ...v('anim-everly', '1:09') },
+    { id: 'detective-nana', cat: 'anim', title: 'Detective Nana', product: 'Energy capsules', line: 'SunSpark daily energy capsules that bring Sunday breakfast back.', ...v('anim-detective-nana', '0:47') },
     { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Phone app', line: 'A phone app that looks out for you, so your guardian angel can take a day off.', ...v('vsl-sparewing', '1:00') },
     { id: 'recrown', cat: 'anim', title: 'Recrown', product: 'Hair drops', line: 'Hair drops for thinning hair, so it grows back thicker.', ...v('anim-recrown', '1:34') },
   ];
@@ -89,7 +93,7 @@ const THUMBS_V = '20261210';
         <span class="card__len">${len}</span><span class="card__now">Now playing</span></span>
         <span class="card__t">${ad.title}</span><span class="card__s">${CATS[ad.cat]} · ${ad.product}</span></button>`;
     });
-    const want = filter === 'all' ? ALL_TILES : PER_CAT;
+    const want = filter === 'all' ? Math.max(ALL_TILES, Math.ceil(real.length / 8) * 8) : Math.max(PER_CAT, Math.ceil(real.length / 8) * 8);
     const pool = filter === 'all' ? ADS : ADS.filter(a => inCat(a, filter));
     const locked = [];
     for (let k = 0; real.length + locked.length < want; k++) {

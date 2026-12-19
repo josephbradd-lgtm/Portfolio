@@ -1,6 +1,6 @@
 /* Joseph Bradd portfolio: header, menu, reveal, and the screening room player. */
 /* bump THUMBS_V whenever a thumbnail image changes, so browsers fetch the new picture */
-const THUMBS_V = '20261218';
+const THUMBS_V = '20261219';
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -27,6 +27,8 @@ const THUMBS_V = '20261218';
     { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', 
       hooks: [{ label: 'A', ...v('vsl-lintlark', '1:28') }, { label: 'B', ...v('vsl-lintlark-B', '1:25') }, { label: 'C', ...v('vsl-lintlark-C', '1:25') }] },
     { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'An AI coaching app that builds every workout around your body.', ...v('ugc-car-yapper', '0:37') },
+    { id: 'hollow-vine', cat: 'ugc', title: 'Hollow Vine', product: 'Alcohol-free wine', line: 'A sparkling red with no alcohol, from a winemaker who quit drinking.', ...v('ugc-hollow-vine', '0:45') },
+    { id: 'afterset', cat: 'ugc', title: 'Afterset', product: 'Face gel', line: 'A cold face gel for after reformer pilates, pressed on before the first meeting.', ...v('ugc-afterset', '0:37') },
     { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: "A men's face cream for after shaving that doesn't leave skin shiny.", ...v('drama-skincare', '1:27') },
     { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: 'Pumpkin seed oil soft gels for sleeping through the night.', ...v('anim-everly', '1:09') },
     { id: 'detective-nana', cat: 'anim', title: 'Detective Nana', product: 'Energy capsules', line: 'SunSpark daily energy capsules that bring Sunday breakfast back.', ...v('anim-detective-nana', '0:47') },

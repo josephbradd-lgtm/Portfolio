@@ -9,7 +9,14 @@ const THUMBS_V = '20261219';
   const CATS = { drama: 'AI drama', anim: 'AI animation', ugc: 'UGC', vsl: 'VSL' };
   const v = (name, len, ver) => ({ src: `media/${name}.mp4${ver ? '?v=' + ver : ''}`, poster: `media/${name}.jpg${ver ? '?v=' + ver : ''}`, len });
   const ADS = [
-    /* featured first: these play first and lead the grid */
+    /* newest uploads first: add each new ad at the top, so it plays first and leads the grid */
+    { id: 'afterset', cat: 'ugc', title: 'Afterset', product: 'Face gel', line: 'A cold face gel for after reformer pilates, pressed on before the first meeting.', ...v('ugc-afterset', '0:37') },
+    { id: 'hollow-vine', cat: 'ugc', title: 'Hollow Vine', product: 'Alcohol-free wine', line: 'A sparkling red with no alcohol, from a winemaker who quit drinking.', ...v('ugc-hollow-vine', '0:45') },
+    { id: 'rain-call', cat: 'drama', title: 'Rain Call', product: 'Supplement', line: 'Gravel & Root aged black ginger and cocoa capsules, two every morning.', ...v('drama-rain-call', '1:29') },
+    { id: 'torch-song', cat: 'anim', title: 'Torch Song', product: 'Digestive drops', line: 'TORCH digestive drops that ease bloating, sung by a 1950s nightclub singer.', ...v('anim-torch-song', '1:29') },
+    { id: 'arms-length', cat: 'anim', title: "Arm's Length", product: 'Deodorant drops', line: 'CLEAN OPS internal deodorant drops, so a soldier home from duty can hug his daughter.', ...v('anim-arms-length', '1:33') },
+    { id: 'detective-nana', cat: 'anim', title: 'Detective Nana', product: 'Energy capsules', line: 'SunSpark daily energy capsules that bring Sunday breakfast back.', ...v('anim-detective-nana', '0:47') },
+    { id: 'belt-notch', cat: 'drama', title: 'The Belt Notch', product: 'Supplement', line: "SOLVÉRA daily metabolic capsules, for the hidden belly fat the scale doesn't show.", ...v('drama-belt-notch', '1:33') },
     { id: 'second-spring', cat: 'drama', title: 'Second Spring', product: 'Supplement', line: 'A daily supplement for women in their 40s, in an amber glass jar.', 
       hooks: [{ label: 'A', ...v('drama-second-spring', '1:43', 2) }, { label: 'B', ...v('drama-second-spring-B', '1:48', 2) }, { label: 'C', ...v('drama-second-spring-C', '1:49', 2) }] },
     { id: 'ember', thumb: 'ember-bloom', cat: 'ugc', also: ['vsl'], title: 'Ember Bloom', product: 'Gummies', line: 'Daily gummies, taken with morning coffee, that bring the spark back.',
@@ -18,20 +25,13 @@ const THUMBS_V = '20261219';
       hooks: [{ label: 'A', ...v('vsl-sootless', '0:17') }, { label: 'B', ...v('vsl-sootless-B', '0:20') }, { label: 'C', ...v('vsl-sootless-C', '0:20') }] },
     { id: 'ironhorse', cat: 'drama', title: 'Ironhorse Daily', product: 'Supplement', line: 'Ironhorse Daily energy and vitality capsules, in an amber bottle.', 
       hooks: [{ label: 'A', ...v('drama-ironhorse', '1:30') }, { label: 'B', ...v('drama-ironhorse-B', '1:33') }, { label: 'C', ...v('drama-ironhorse-C', '1:31') }] },
-    { id: 'belt-notch', cat: 'drama', title: 'The Belt Notch', product: 'Supplement', line: "SOLVÉRA daily metabolic capsules, for the hidden belly fat the scale doesn't show.", ...v('drama-belt-notch', '1:33') },
-    { id: 'rain-call', cat: 'drama', title: 'Rain Call', product: 'Supplement', line: 'Gravel & Root aged black ginger and cocoa capsules, two every morning.', ...v('drama-rain-call', '1:29') },
-    { id: 'torch-song', cat: 'anim', title: 'Torch Song', product: 'Digestive drops', line: 'TORCH digestive drops that ease bloating, sung by a 1950s nightclub singer.', ...v('anim-torch-song', '1:29') },
     { id: 'glenmora', cat: 'anim', title: 'Glenmora', product: 'Debloat drops', line: 'Glenmora debloat drops that ease bloating, so the kilt pin fits again.', ...v('anim-glenmora', '1:26') },
     { id: 'gorilla', cat: 'anim', title: 'Gorilla Mode', product: 'Preworkout', line: 'A pre-workout powder. One tub, 40 servings, 40 training sessions.', ...v('anim-gorilla-mode', '2:01') },
-    { id: 'arms-length', cat: 'anim', title: "Arm's Length", product: 'Deodorant drops', line: 'CLEAN OPS internal deodorant drops, so a soldier home from duty can hug his daughter.', ...v('anim-arms-length', '1:33') },
     { id: 'lintlark', cat: 'vsl', title: 'Lintlark', product: 'Lint remover', line: 'A reusable lint and pet-hair remover. No sticky sheets, nothing to buy again.', 
       hooks: [{ label: 'A', ...v('vsl-lintlark', '1:28') }, { label: 'B', ...v('vsl-lintlark-B', '1:25') }, { label: 'C', ...v('vsl-lintlark-C', '1:25') }] },
     { id: 'repwell', cat: 'ugc', title: 'Repwell', product: 'Coaching app', line: 'An AI coaching app that builds every workout around your body.', ...v('ugc-car-yapper', '0:37') },
-    { id: 'hollow-vine', cat: 'ugc', title: 'Hollow Vine', product: 'Alcohol-free wine', line: 'A sparkling red with no alcohol, from a winemaker who quit drinking.', ...v('ugc-hollow-vine', '0:45') },
-    { id: 'afterset', cat: 'ugc', title: 'Afterset', product: 'Face gel', line: 'A cold face gel for after reformer pilates, pressed on before the first meeting.', ...v('ugc-afterset', '0:37') },
     { id: 'flatmates', cat: 'drama', title: 'Flatmates', product: 'Face cream', line: "A men's face cream for after shaving that doesn't leave skin shiny.", ...v('drama-skincare', '1:27') },
     { id: 'everly', cat: 'anim', title: 'Everly', product: 'Pumpkin seed oil', line: 'Pumpkin seed oil soft gels for sleeping through the night.', ...v('anim-everly', '1:09') },
-    { id: 'detective-nana', cat: 'anim', title: 'Detective Nana', product: 'Energy capsules', line: 'SunSpark daily energy capsules that bring Sunday breakfast back.', ...v('anim-detective-nana', '0:47') },
     { id: 'sparewing', cat: 'vsl', title: 'SpareWing', product: 'Phone app', line: 'A phone app that looks out for you, so your guardian angel can take a day off.', ...v('vsl-sparewing', '1:00') },
     { id: 'recrown', cat: 'anim', title: 'Recrown', product: 'Hair drops', line: 'Hair drops for thinning hair, so it grows back thicker.', ...v('anim-recrown', '1:34') },
   ];

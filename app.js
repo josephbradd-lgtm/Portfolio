@@ -10,6 +10,7 @@ const THUMBS_V = '20261219';
   const v = (name, len, ver) => ({ src: `media/${name}.mp4${ver ? '?v=' + ver : ''}`, poster: `media/${name}.jpg${ver ? '?v=' + ver : ''}`, len });
   const ADS = [
     /* newest uploads first: add each new ad at the top, so it plays first and leads the grid */
+    { id: 'velvaflow', cat: 'vsl', title: 'VelvaFlow', product: 'Lung spray', line: "A eucalyptus and licorice root spray, shown from inside a smoker's airways over three weeks.", ...v('vsl-velvaflow', '0:48') },
     { id: 'afterset', cat: 'ugc', title: 'Afterset', product: 'Face gel', line: 'A cold face gel for after reformer pilates, pressed on before the first meeting.', ...v('ugc-afterset', '0:37') },
     { id: 'hollow-vine', cat: 'ugc', title: 'Hollow Vine', product: 'Alcohol-free wine', line: 'A sparkling red with no alcohol, from a winemaker who quit drinking.', ...v('ugc-hollow-vine', '0:45') },
     { id: 'rain-call', cat: 'drama', title: 'Rain Call', product: 'Supplement', line: 'Gravel & Root aged black ginger and cocoa capsules, two every morning.', ...v('drama-rain-call', '1:29') },
